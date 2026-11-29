@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "/dev/null: Symphony",
+      "hasCanvas": false,
+      "bodyTextLen": 1492,
+      "bodyTextHash": "7b629ec4a91ad53a79deceb7bcd86280f1c466719f1cb95202bb06c0f9c5b362",
+      "bodyTextPrefix": "/dev/null Symphony DomBridge Beginner Intermediate Advanced Deve",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-prod.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "/dev/null: Symphony",
+      "hasCanvas": false,
+      "bodyTextLen": 229,
+      "bodyTextHash": "32eebccbb76ab053f4cd30e681c385a1677180dc5d22d0bba94d803c32919e2d",
+      "bodyTextPrefix": "/dev/null Symphony Beginner Intermediate Advanced Developer AI p",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-prod-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-prod.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

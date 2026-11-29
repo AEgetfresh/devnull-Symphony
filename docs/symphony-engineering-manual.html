@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>/dev/null: Symphony — Engineering and Schematics Manual</title>
+<style>
+  :root {
+    --ink: #1a1d16;
+    --muted: #5c6156;
+    --rule: #c8c2b2;
+    --paper: #f7f4ec;
+    --sheet: #fffdf8;
+    --cyan: #0b6e78;
+    --cyan-soft: #e5f3f4;
+    --warn: #8a4b12;
+    --warn-soft: #f8ecdf;
+    --ok: #1d6b45;
+    --danger: #8d2d3a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Source Serif 4", "Palatino Linotype", Palatino, Georgia, serif;
+    color: var(--ink);
+    background: white;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  h1, h2, h3, h4 { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; line-height: 1.2; color: #10140f; }
+  h1 { font-size: 28pt; font-weight: 650; margin: 0 0 8pt; }
+  h2 { font-size: 16pt; margin: 0 0 8pt; padding-top: 4pt; border-top: 2.5pt solid var(--cyan); }
+  h3 { font-size: 12.5pt; margin: 14pt 0 4pt; color: var(--cyan); }
+  h4 { font-size: 11pt; margin: 10pt 0 3pt; }
+  p { margin: 0 0 7pt; }
+  a { color: var(--cyan); text-decoration: none; }
+  code, .mono { font-family: "JetBrains Mono", "Cascadia Mono", ui-monospace, Consolas, monospace; font-size: 9pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin: 0 0 2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9pt; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  th, td { border: 0.6pt solid var(--rule); padding: 3.5pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #eef3f1; font-weight: 650; }
+  .note, .warn, .gap {
+    border: 0.8pt solid var(--rule);
+    border-left: 3pt solid var(--cyan);
+    background: var(--cyan-soft);
+    padding: 6pt 8pt;
+    margin: 8pt 0;
+    font-size: 10pt;
+  }
+  .warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .gap { border-left-color: var(--danger); background: #f8e8ea; }
+  .cover {
+    break-after: page;
+    min-height: 9.2in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kicker { font-family: "Segoe UI", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; font-size: 9pt; color: var(--cyan); margin: 0 0 10pt; }
+  .cover h1 { font-size: 34pt; max-width: 6.4in; }
+  .lede { font-size: 13pt; max-width: 6.2in; color: #2a2e26; }
+  .meta { font-family: "Segoe UI", sans-serif; font-size: 9.5pt; color: var(--muted); }
+  .meta strong { color: var(--ink); font-weight: 650; }
+  h2 { break-before: page; }
+  h2.first { break-before: auto; }
+  h3, h4, table, .note, .warn, .gap, figure, pre { break-inside: avoid; }
+  pre {
+    background: #171b16;
+    color: #e7efe4;
+    padding: 8pt 10pt;
+    font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    font-size: 8.4pt;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    margin: 6pt 0 10pt;
+  }
+  figure { margin: 8pt 0 12pt; }
+  figcaption { font-family: "Segoe UI", sans-serif; font-size: 8.5pt; color: var(--muted); margin-top: 3pt; }
+  svg { width: 100%; height: auto; display: block; }
+  .toc { font-family: "Segoe UI", sans-serif; font-size: 10.5pt; columns: 2; column-gap: 22pt; }
+  .toc a { display: block; padding: 2pt 0; border-bottom: 0.4pt dotted var(--rule); color: var(--ink); }
+  .small { font-size: 9pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <p class="kicker">Engineering and schematics manual</p>
+    <h1>/dev/null: Symphony</h1>
+    <p class="lede">A C++20 / Qt 6 desktop IDE and a matching web preview. One mode file, one orchestrator, one guest, two implementations. This document is what the next developer needs to keep them the same program.</p>
+  </div>
+  <div class="meta">
+    <p><strong>Version</strong> 0.1.0 &nbsp;&nbsp; <strong>Document</strong> 13 November 2026 &nbsp;&nbsp; <strong>Schema</strong> symphony.workspace-modes.v1</p>
+    <p><strong>Desktop target</strong> devnull-symphony &nbsp;&nbsp; <strong>Qt</strong> 6.5 Widgets, WebEngine optional and unwired &nbsp;&nbsp; <strong>Web</strong> TanStack Start, React 19</p>
+    <p>The preview simulates providers, the compiler, and the guest. It does not call a live model. The desktop bench does the same until a WebEngine page is attached.</p>
+  </div>
+</section>
+
+<h2 class="first" id="toc">Contents</h2>
+<nav class="toc">
+  <a href="#purpose">1. Purpose and parity rule</a>
+  <a href="#map">2. Repository map</a>
+  <a href="#build">3. Build, run, verify</a>
+  <a href="#boot">4. Boot schematic</a>
+  <a href="#modes">5. Workspace modes</a>
+  <a href="#shell">6. Shell schematic</a>
+  <a href="#orch">7. Orchestrator</a>
+  <a href="#prompt">8. Prompts, convergence, journal</a>
+  <a href="#bridge">9. Scanner, bridge, transports</a>
+  <a href="#editor">10. Editor, diff, palette</a>
+  <a href="#guest">11. Guest simulation</a>
+  <a href="#self">12. Build, sign, self-update</a>
+  <a href="#proto">13. LSP, DAP, frames</a>
+  <a href="#theme">14. Theme tokens</a>
+  <a href="#commands">15. Console catalog</a>
+  <a href="#extend">16. How to extend</a>
+  <a href="#verify">17. Verification contract</a>
+  <a href="#gaps">18. Gaps and invariants</a>
+  <a href="#symbols">19. Symbol map</a>
+  <a href="#plates">20. Schematic plates</a>
+  <a href="#signals">21. Signals, storage, conventions</a>
+  <a href="#cabla">22. CABLA, Cass Brain, settings</a>
+</nav>
+
+<h2 id="purpose">1. Purpose and parity rule</h2>
+<p>Symphony is a multi-seat IDE. An operator picks a workspace mode, seats two or three simulated (or, later, live) providers, and runs a tandem debate. The referee's final fenced block lands in the editor, either as a new buffer or as a side-by-side patch. The same buffer can be hashed, rebuilt by the self compiler, or tried in a guest machine before it is accepted.</p>
+<p>There are two bodies of code and they must stay one product:</p>
+<ul>
+  <li><strong>Desktop.</strong> <span class="mono">symphony/</span>. C++20, Qt 6 Widgets, CMake. This is the native IDE.</li>
+  <li><strong>Preview.</strong> <span class="mono">src/</span>. TypeScript and React. It mirrors the native shell so the interface can be exercised without Qt. It is not a second design.</li>
+</ul>
+<div class="note">
+  <strong>Parity rule.</strong> A behavior that changes the debate, the diff, the scanner, the guest, signing, or the self compiler is implemented in both trees, against the same JSON. Do not add a second control path. Console commands, mode flags, and the orchestrator states are the API. New panels are allowed only when a mode flag already names them.
+</div>
+<p>Version is <span class="mono">0.1.0</span>, set by the CMake project and compiled in as <span class="mono">SYMPHONY_VERSION</span>. The web status line reports the same string.</p>
+
+<h2 id="map">2. Repository map</h2>
+<p>Ignore <span class="mono">node_modules</span>, <span class="mono">.vercel</span>, and screenshots. Those are not the program.</p>
+<table>
+  <tr><th>Path</th><th>Role</th></tr>
+  <tr><td><span class="mono">symphony/CMakeLists.txt</span></td><td>Desktop build. Qt 6.5 Widgets required. WebEngine is an option, default OFF.</td></tr>
+  <tr><td><span class="mono">symphony/src/main.cpp</span></td><td>Process entry, config load, <span class="mono">--verify-config</span>.</td></tr>
+  <tr><td><span class="mono">symphony/src/window/</span></td><td><span class="mono">MainWindow</span>. Chrome, docks, command registration.</td></tr>
+  <tr><td><span class="mono">symphony/src/orchestrator/</span></td><td>State machine and <span class="mono">renderJournal</span>.</td></tr>
+  <tr><td><span class="mono">symphony/src/bridge/</span></td><td><span class="mono">DomBridge</span> and <span class="mono">InterfaceScanner</span>.</td></tr>
+  <tr><td><span class="mono">symphony/src/dock/</span></td><td>Handler, project tree, console, simulation dock.</td></tr>
+  <tr><td><span class="mono">symphony/src/editor/</span></td><td>Editor tabs, highlighter host, <span class="mono">unifiedDiff</span>.</td></tr>
+  <tr><td><span class="mono">symphony/src/sim/GuestRun.*</span></td><td>Guest images. No OS is booted.</td></tr>
+  <tr><td><span class="mono">symphony/src/build/</span> <span class="mono">update/</span> <span class="mono">sign/</span> <span class="mono">crypto/</span></td><td>CMake runner, self compiler, SHA-256.</td></tr>
+  <tr><td><span class="mono">symphony/src/lsp/</span> <span class="mono">dap/</span> <span class="mono">protocol/</span></td><td>Subprocess clients and the length-prefixed frame codec.</td></tr>
+  <tr><td><span class="mono">symphony/src/theme/</span></td><td>Token table and generated QSS.</td></tr>
+  <tr><td><span class="mono">symphony/resources/config/</span></td><td><span class="mono">workspace_modes.json</span>, <span class="mono">ai_selectors.json</span>. Source of truth.</td></tr>
+  <tr><td><span class="mono">symphony/resources/bridge/dom_bridge.js</span></td><td>Page script. Bundled in <span class="mono">symphony.qrc</span> as <span class="mono">:/symphony/bridge/dom_bridge.js</span>.</td></tr>
+  <tr><td><span class="mono">src/components/ide-shell.tsx</span></td><td>Web shell. Modes, editor, docks, palette, commands.</td></tr>
+  <tr><td><span class="mono">src/components/handler-dock.tsx</span></td><td>Seats, pins, badges, scan, land-as-diff.</td></tr>
+  <tr><td><span class="mono">src/components/mode-surfaces.tsx</span></td><td>Git, symbols, problems, flags, debug, prompt, inject, selectors, memory, theme, JSON.</td></tr>
+  <tr><td><span class="mono">src/components/sim-window.tsx</span></td><td>Guest chrome. Trials a patch without writing the editor.</td></tr>
+  <tr><td><span class="mono">src/lib/orchestrator.ts</span></td><td>Web twin of <span class="mono">OrchestratorEngine</span>.</td></tr>
+  <tr><td><span class="mono">src/lib/core-files.ts</span></td><td>Imports the C++ sources into the web project tree. Add a file here or the tree lies.</td></tr>
+  <tr><td><span class="mono">src/styles.css</span></td><td>Web palette. Components use tokens, not raw hex.</td></tr>
+</table>
+<div class="warn">
+  <span class="mono">src/lib/auth</span>, <span class="mono">src/lib/db.ts</span>, and <span class="mono">src/lib/app-data</span> belong to the web host, not to Symphony. Do not route IDE state through them. Debate journals, custom seats, and patches stay in memory or <span class="mono">localStorage</span>.
+</div>
+
+<h2 id="build">3. Build, run, verify</h2>
+<h3>Desktop</h3>
+<p>Requires CMake 3.25 or newer, a C++20 compiler, and Qt 6.5 Widgets. Ninja is the intended generator. WebEngine is not required.</p>
+<pre>cd symphony
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+./build/devnull-symphony
+./build/devnull-symphony --verify-config</pre>
+<p><span class="mono">--verify-config</span> sets <span class="mono">QT_QPA_PLATFORM=offscreen</span>, loads the bundled JSON, and asserts modes, the scanner, a 3-seat debate, SHA-256, the self compiler's gate and rollback, the guest, and a hidden <span class="mono">MainWindow</span>. Success prints <span class="mono">symphony-verify: ok</span>. Treat a failure as a broken contract, not a warning.</p>
+<p>Optional live pages, still unfinished at the window:</p>
+<pre>cmake -S . -B build -G Ninja -DSYMPHONY_ENABLE_WEBENGINE=ON</pre>
+<p>That links <span class="mono">Qt6::WebEngineWidgets</span> and defines <span class="mono">SYMPHONY_HAS_WEBENGINE</span>. It compiles <span class="mono">DomBridge::attach(QWebEnginePage*)</span>. It does not create a view. See section 9.</p>
+<p>Configs resolve from <span class="mono">--config <dir></span> if that directory contains the JSON, otherwise from the qrc. A post-build step also copies <span class="mono">resources/config</span> next to the binary. <span class="mono">install()</span> puts the executable in <span class="mono">bin</span> and the JSON in <span class="mono">bin/config</span>.</p>
+<h3>Web preview</h3>
+<pre>npm install
+npm run dev</pre>
+<p>The app listens on <span class="mono">0.0.0.0:8080</span>. <span class="mono">npm run typecheck</span> and <span class="mono">npm run build</span> must pass before a change is done. The home route renders <span class="mono">IdeShell</span> only.</p>
+<p>Web <span class="mono">build</span>, <span class="mono">self</span>, and the guest do not invoke CMake or a real compiler. They run the TypeScript twins and report the same verdicts the desktop verifier expects.</p>
+
+<h2 id="boot">4. Boot schematic</h2>
+<figure>
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Boot sequence">
+  <style>
+    .b { fill:#f7f4ec; stroke:#0b6e78; stroke-width:1.2; }
+    .t { font: 11px "Segoe UI", sans-serif; fill:#1a1d16; }
+    .s { font: 9px ui-monospace, Consolas, monospace; fill:#5c6156; }
+    .a { stroke:#8a8172; stroke-width:1; fill:none; marker-end:url(#m); }
+  </style>
+  <defs>
+    <marker id="m" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#8a8172"/></marker>
+  </defs>
+  <rect class="b" x="16" y="28" width="150" height="64" rx="4"/>
+  <text class="t" x="28" y="52">QApplication</text>
+  <text class="s" x="28" y="70">offscreen if verify</text>
+  <rect class="b" x="196" y="28" width="150" height="64" rx="4"/>
+  <text class="t" x="208" y="52">ThemeEngine</text>
+  <text class="s" x="208" y="70">install(app) QSS</text>
+  <rect class="b" x="376" y="28" width="160" height="64" rx="4"/>
+  <text class="t" x="388" y="52">loadBoot</text>
+  <text class="s" x="388" y="70">--config or :/symphony</text>
+  <rect class="b" x="566" y="28" width="138" height="64" rx="4"/>
+  <text class="t" x="578" y="52">validate</text>
+  <text class="s" x="578" y="70">modes + selectors</text>
+  <path class="a" d="M166 60 H196"/><path class="a" d="M346 60 H376"/><path class="a" d="M536 60 H566"/>
+  <rect class="b" x="110" y="150" width="200" height="70" rx="4"/>
+  <text class="t" x="122" y="176">MainWindow</text>
+  <text class="s" x="122" y="194">chrome, docks, commands</text>
+  <rect class="b" x="400" y="150" width="210" height="70" rx="4"/>
+  <text class="t" x="412" y="176">--verify-config</text>
+  <text class="s" x="412" y="194">asserts, then exit 0</text>
+  <path class="a" d="M210 184 H400"/>
+  <text class="s" x="250" y="176">else show</text>
+</svg>
+<figcaption>Figure 1. Desktop boot. The web preview skips Qt and mounts IdeShell with the same JSON imported at build time.</figcaption>
+</figure>
+<p><span class="mono">loadBoot</span> reads both documents, then <span class="mono">validateBundle</span> checks version, the prompt wrapper, four mode ids, and every selector group on every provider. Errors are stored and shown. They do not abort the process except inside <span class="mono">--verify-config</span>, which returns 1.</p>
+<p>The first editor buffer on the desktop is <span class="mono">scratch.cpp</span> with an empty <span class="mono">main</span>. The web project tree opens <span class="mono">CMakeLists.txt</span>, because that file is <span class="mono">CORE_FILES[0]</span>. Do not "fix" one to match the other without updating the guest checks that expect CMake to be a no-entry image and <span class="mono">scratch.cpp</span> to contain <span class="mono">main</span>.</p>
+
+<h2 id="modes">5. Workspace modes</h2>
+<p>File: <span class="mono">symphony/resources/config/workspace_modes.json</span>. Schema <span class="mono">symphony.workspace-modes.v1</span>, <span class="mono">version</span> must be 1. Active mode starts as <span class="mono">beginner</span>.</p>
+<p>The prompt wrapper is one string with these tokens, filled by <span class="mono">wrapPrompt</span> / <span class="mono">OrchestratorEngine::wrapPrompt</span>: <span class="mono">{modeId}</span> <span class="mono">{modeName}</span> <span class="mono">{explanationVerbosity}</span> <span class="mono">{commentDensity}</span> <span class="mono">{architecturalDepth}</span> <span class="mono">{temperature}</span> <span class="mono">{tandemRoundLimit}</span> <span class="mono">{systemPreamble}</span> <span class="mono">{userText}</span>. Numbers are two decimal places. Missing a token means that field never reaches the model.</p>
+<table>
+  <tr><th>Flag</th><th>Beginner</th><th>Intermediate</th><th>Advanced</th><th>Developer</th></tr>
+  <tr><td>projectTree</td><td>simplified</td><td>full</td><td>full</td><td>full</td></tr>
+  <tr><td>panel slots in JSON</td><td>2</td><td>3</td><td>4</td><td>−1</td></tr>
+  <tr><td>panel cap after clamp</td><td>2</td><td>3</td><td>3</td><td>3</td></tr>
+  <tr><td>round limit</td><td>1</td><td>2</td><td>3</td><td>8, raised to 12</td></tr>
+  <tr><td>splitEditors</td><td>off</td><td>on</td><td>on</td><td>on</td></tr>
+  <tr><td>git / flags / problems</td><td>off</td><td>on</td><td>on</td><td>on</td></tr>
+  <tr><td>symbols / DAP / tandem / prompt / sign</td><td>off</td><td>off</td><td>on</td><td>on</td></tr>
+  <tr><td>inject, selectors, RPC, memory, QSS, raw JSON, self</td><td>off</td><td>off</td><td>off</td><td>on</td></tr>
+</table>
+<div class="note">
+  <strong>Clamp.</strong> <span class="mono">maxPanels</span> forces the range 2..3. Advanced's 4 and Developer's −1 both become 3. <span class="mono">setPanelIds</span> rejects anything outside 2 or 3. Developer's <span class="mono">allowUnlimitedTandem</span> raises the round cap to at least 12. Beginner must not grow panels or docks when its flags are off.
+</div>
+<p>Switching mode reloads that mode's preamble into the prompt editor. Panels that the new mode does not allow are hidden, not destroyed. The web shell also drops an open patch if the new mode has no split.</p>
+<p>Side tools come from <span class="mono">sideTabs</span>: tree, plus git when <span class="mono">gitPanel</span>, plus symbols when <span class="mono">lspSymbolTree</span>. Bottom tools come from <span class="mono">bottomTabs</span>: console, plus whichever of problems, flags, debug, prompt, RPC, inject, selectors, memory, theme, JSON the mode enables. Do not invent a fifth mode. Add a flag to the JSON and honor it in both shells.</p>
+
+<h2 id="shell">6. Shell schematic</h2>
+<figure>
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Window layout">
+  <style>
+    .f { fill:none; stroke:#1a1d16; stroke-width:1.2; }
+    .h { fill:#e5f3f4; stroke:#0b6e78; stroke-width:1; }
+    .p { fill:#f7f4ec; stroke:#8a8172; stroke-width:1; }
+    .t { font: 11px "Segoe UI", sans-serif; fill:#1a1d16; }
+    .s { font: 9px ui-monospace, Consolas, monospace; fill:#5c6156; }
+  </style>
+  <rect class="f" x="8" y="8" width="704" height="284" rx="3"/>
+  <rect class="h" x="16" y="16" width="688" height="46"/>
+  <text class="t" x="24" y="36">Build   Sign   Self   Cmd</text>
+  <text class="t" x="250" y="32">/dev/null: Symphony</text>
+  <text class="s" x="250" y="50">Beginner  Intermediate  Advanced  Developer</text>
+  <text class="s" x="520" y="40">tree handler console split sim</text>
+  <rect class="p" x="16" y="70" width="150" height="150"/>
+  <text class="t" x="24" y="90">Project</text>
+  <text class="s" x="24" y="108">tree / git / symbols</text>
+  <rect class="p" x="174" y="70" width="340" height="150"/>
+  <text class="t" x="182" y="90">Editor</text>
+  <text class="s" x="182" y="108">buffer  |  proposed patch</text>
+  <text class="s" x="182" y="126">Accept  Run Patch  Discard</text>
+  <rect class="p" x="522" y="70" width="182" height="150"/>
+  <text class="t" x="530" y="90">Handler</text>
+  <text class="s" x="530" y="108">seats, badges, timer</text>
+  <text class="s" x="530" y="124">pins, token estimate</text>
+  <text class="s" x="530" y="140">task, transcript</text>
+  <rect class="p" x="16" y="228" width="340" height="54"/>
+  <text class="t" x="24" y="248">Console  symphony$</text>
+  <text class="s" x="24" y="266">help build sign self journal sim</text>
+  <rect class="p" x="364" y="228" width="340" height="54"/>
+  <text class="t" x="372" y="248">Simulation</text>
+  <text class="s" x="372" y="266">linux / harbor / deck   trial banner</text>
+</svg>
+<figcaption>Figure 2. One shell. Desktop docks float. The web uses the same regions and collapses to one pane under 1024px. Touch targets stay at least 44px on that pane. Desktop chrome buttons are 32px.</figcaption>
+</figure>
+<p>Web QA hooks are <span class="mono">data-*</span> attributes. Keep them when restyling. Important ones: <span class="mono">data-ide-input</span>, <span class="mono">data-console-input</span>, <span class="mono">data-orch-state</span>, <span class="mono">data-seat-badge</span>, <span class="mono">data-seat-timer</span>, <span class="mono">data-context-pin</span>, <span class="mono">data-token-estimate</span>, <span class="mono">data-land-diff</span>, <span class="mono">data-patch-accept</span>, <span class="mono">data-patch-run</span>, <span class="mono">data-patch-discard</span>, <span class="mono">data-patch-diff</span>, <span class="mono">data-sim-env</span>, <span class="mono">data-sim-status</span>, <span class="mono">data-sim-trial</span>, <span class="mono">data-sim-pick</span>, <span class="mono">data-scan-confidence</span>, <span class="mono">data-command-palette</span>, <span class="mono">data-command-button</span>, <span class="mono">data-settings-hub</span>, <span class="mono">data-settings-profile</span>, <span class="mono">data-vault-state</span>, <span class="mono">data-embedder</span>, <span class="mono">data-brain-dock</span>, <span class="mono">data-brain-status</span>, <span class="mono">data-brain-prediction</span>, <span class="mono">data-design-canvas</span>, <span class="mono">data-neural-pulse</span>.</p>
+<p>The command palette opens with Ctrl+K or Meta+K, and with the Cmd button, because a host page may steal the shortcut. Escape closes it. Commands cover mode changes, dock toggles, build, sign, self, run buffer, run patch, and symbol jumps from <span class="mono">outlineSymbols</span>.</p>
+
+<h2 id="orch">7. Orchestrator</h2>
+<p>Class <span class="mono">OrchestratorEngine</span> (desktop) and <span class="mono">Orchestrator</span> (web). Same states:</p>
+<figure>
+<svg viewBox="0 0 720 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Orchestrator states">
+  <style>
+    .n { fill:#f7f4ec; stroke:#0b6e78; stroke-width:1.1; }
+    .hot { fill:#e5f3f4; stroke:#0b6e78; stroke-width:1.3; }
+    .bad { fill:#f8e8ea; stroke:#8d2d3a; stroke-width:1.1; }
+    .t { font: 10px "Segoe UI", sans-serif; fill:#1a1d16; }
+    .a { stroke:#8a8172; stroke-width:1; fill:none; }
+  </style>
+  <rect class="n" x="8" y="58" width="78" height="32" rx="4"/><text class="t" x="32" y="78">Idle</text>
+  <rect class="hot" x="110" y="58" width="84" height="32" rx="4"/><text class="t" x="128" y="78">Arming</text>
+  <rect class="hot" x="218" y="58" width="110" height="32" rx="4"/><text class="t" x="228" y="78">AwaitingReply</text>
+  <rect class="n" x="352" y="8" width="80" height="32" rx="4"/><text class="t" x="368" y="28">Paused</text>
+  <rect class="hot" x="352" y="108" width="96" height="32" rx="4"/><text class="t" x="364" y="128">Extracting</text>
+  <rect class="n" x="480" y="108" width="90" height="32" rx="4"/><text class="t" x="492" y="128">Complete</text>
+  <rect class="bad" x="590" y="58" width="70" height="32" rx="4"/><text class="t" x="606" y="78">Failed</text>
+  <rect class="n" x="480" y="8" width="90" height="32" rx="4"/><text class="t" x="492" y="28">Cancelled</text>
+  <path class="a" d="M86 74 H110 M194 74 H218 M328 74 H400 M392 40 V58 M392 90 V108 M448 124 H480"/>
+</svg>
+<figcaption>Figure 3. States. Arming dispatches on the next turn of the event loop (0 ms desktop, 30 ms web) so a caller can still pause. AwaitingReply ignores a late reply from any seat but the pending provider. Failed and Cancelled are terminals until the next start().</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Debate sequence">
+  <style>
+    .lane { fill:#f7f4ec; stroke:#c8c2b2; stroke-width:1; }
+    .hd { font: 700 10px "Segoe UI", sans-serif; fill:#0b6e78; }
+    .m { font: 9px "Segoe UI", sans-serif; fill:#1a1d16; }
+    .a { stroke:#8a8172; stroke-width:1; fill:none; marker-end:url(#seq); }
+  </style>
+  <defs>
+    <marker id="seq" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#8a8172"/></marker>
+  </defs>
+  <rect class="lane" x="16" y="22" width="120" height="216"/>
+  <rect class="lane" x="156" y="22" width="120" height="216"/>
+  <rect class="lane" x="296" y="22" width="140" height="216"/>
+  <rect class="lane" x="456" y="22" width="120" height="216"/>
+  <rect class="lane" x="596" y="22" width="108" height="216"/>
+  <text class="hd" x="28" y="40">Operator</text>
+  <text class="hd" x="168" y="40">Engine</text>
+  <text class="hd" x="308" y="40">Transport</text>
+  <text class="hd" x="468" y="40">Speaker</text>
+  <text class="hd" x="608" y="40">Editor</text>
+  <path class="a" d="M136 58 H156"/><text class="m" x="168" y="54">start</text>
+  <path class="a" d="M276 78 H296"/><text class="m" x="308" y="74">submit(id, prompt)</text>
+  <path class="a" d="M436 98 H456"/><text class="m" x="468" y="94">bench or page</text>
+  <path class="a" d="M456 122 H296"/><text class="m" x="308" y="136">ingestReply</text>
+  <path class="a" d="M296 156 H156"/><text class="m" x="168" y="152">advance or finish</text>
+  <text class="m" x="168" y="176">[CONVERGED] jumps</text>
+  <text class="m" x="168" y="188">round past the cap</text>
+  <path class="a" d="M276 208 H596"/><text class="m" x="470" y="202">codeReady</text>
+  <text class="m" x="608" y="226">land or patch</text>
+</svg>
+<figcaption>Figure 4. One turn. The speaker is composeBench unless a bridge or a saved scan is registered for that provider id. codeReady does not write the buffer by itself. The shell decides new tab versus patch.</figcaption>
+</figure>
+<p>A run needs a loaded mode, a transport, 2 or 3 distinct panel ids, a non-empty task, and a round count inside the cap. <span class="mono">start</span> clears turns, the final buffer, the override, and the converged flag, then sets round 1, seat 0.</p>
+<p><span class="mono">advance</span> increments the seat and wraps to the next round. <span class="mono">sequenceDone</span> is <span class="mono">round > rounds</span>. Finish walks turns backward for the last non-operator referee block, then any code block. Empty code fails with <span class="mono">no code block</span> and emits <span class="mono">engineFailed</span>. Success emits <span class="mono">codeReady(code, language)</span>.</p>
+<h3>Seat roles</h3>
+<p><span class="mono">roleForSeat(seat, panelCount, round, rounds)</span>:</p>
+<ul>
+  <li>Three panels: seat 0 proposer, seat 1 critic, seat 2 referee, every round.</li>
+  <li>Two panels: seat 0 proposer. Seat 1 is critic until the last round, then referee.</li>
+</ul>
+<p>Operator overrides are not seats. <span class="mono">inject</span> only works while Paused, appends a turn with <span class="mono">fromOperator</span>, seat −1, provider <span class="mono">operator</span>, and stores the text in <span class="mono">pendingOverride</span>. The next speaker must honor it. The bench treats a non-empty override as "ship the fixed function now," even on round 1.</p>
+<h3>Bench</h3>
+<p><span class="mono">composeBench(role, round, task, override, priorCode)</span> is the deterministic speaker used when no page is attached. It picks a symbol from the task text:</p>
+<table>
+  <tr><th>Task contains</th><th>Symbol</th><th>Round-1 proposer</th></tr>
+  <tr><td>clamp, range, bound</td><td><span class="mono">clamp_value</span></td><td>Bounds reversed: <span class="mono">if (value < high) return high</span></td></tr>
+  <tr><td>sort</td><td><span class="mono">sort_three</span></td><td>Tail ignored with <span class="mono">(void)c</span></td></tr>
+  <tr><td>parse</td><td><span class="mono">parse_token</span></td><td>Null check returns the wrong condition</td></tr>
+  <tr><td>otherwise</td><td><span class="mono">apply_task</span></td><td>Returns the value without the lower bound</td></tr>
+</table>
+<p>Critic and referee, and any speaker after round 1 or under an override, emit <span class="mono">fixedFor</span>. The word "template" or "noexcept" in the task or override selects the constexpr template form of <span class="mono">apply_task</span>. Do not "correct" the round-1 draft. The guest and the verifier depend on it failing.</p>
+<p>Transport seam: <span class="mono">PanelTransport::submit(providerId, prompt)</span> and <span class="mono">cancel(providerId)</span>. The desktop dock transport calls <span class="mono">DomBridge::arm</span> when that id was registered with <span class="mono">attachBridge</span>. Otherwise it schedules <span class="mono">composeBench</span>. The web <span class="mono">ScannedRouter</span> does the same with a saved scan, and <span class="mono">BenchTransport</span> otherwise.</p>
+
+<h2 id="prompt">8. Prompts, convergence, journal</h2>
+<p>The user block inside the wrapper is built by <span class="mono">promptFor</span> / <span class="mono">buildUserPrompt</span>:</p>
+<pre>Role: {role}. Round {n} of {rounds}. Seat {i} of {panels}.
+Task:
+{task}
+
+Pinned context:
+{context or (none)}
+
+Debate so far:
+{transcript}
+
+Operator override (apply exactly, or none):
+{override or (none)}
+If you are the referee and the latest block is acceptable, begin with [CONVERGED].
+Include one unified diff and one fenced cpp block.</pre>
+<p><span class="mono">setContext</span> is the pinned block. The web handler builds it from toggled tabs (first 2000 characters each), the problems list, and a one-line git status. Pins are not a mode flag. They sit on the handler in every mode.</p>
+<p>Token estimate is not the live transcript. <span class="mono">estimateRound</span> wraps a round-1 proposer prompt of the task plus the pinned context and reports <span class="mono">ceil(chars / 4)</span>, minimum 1. Show it as <span class="mono">N tok · M ch</span>.</p>
+<h3>Convergence</h3>
+<p>On the bench, the referee appends <span class="mono">unifiedDiff(prior or draft, fixed, symbol.cpp)</span>. If the prior block is not the known-bad draft, the prose is prefixed with <span class="mono">[CONVERGED]</span>. <span class="mono">ingestReply</span> looks for that marker only on a referee turn. It sets <span class="mono">converged</span>, jumps <span class="mono">round</span> to <span class="mono">rounds + 1</span>, and finishes. A two-seat, one-round clamp debate does not converge early: the referee is rejecting a bad draft. A three-seat debate does: proposer drafts, critic fixes, referee accepts. The verifier expects that run to complete in <strong>3 turns</strong>, with <span class="mono">converged == true</span> and a final buffer containing <span class="mono">if (value < low) return low;</span>. Do not restore a hard-coded 6-turn assertion.</p>
+<h3>Seat badges</h3>
+<p>Web only, derived from the snapshot. They are not a second state machine.</p>
+<table>
+  <tr><th>Badge</th><th>When</th></tr>
+  <tr><td>PROPOSING / CRITIQUING / REFEREEING</td><td>State is arming or awaiting and this seat is current. The label follows the role.</td></tr>
+  <tr><td>PAUSED</td><td>State is paused on this seat.</td></tr>
+  <tr><td>DONE</td><td>This seat already posted a non-operator turn for the current round, or the run is complete.</td></tr>
+  <tr><td>IDLE</td><td>Otherwise.</td></tr>
+</table>
+<p>The current seat shows a seconds counter, reset when the seat or round changes. It is a wall clock, not model latency.</p>
+<h3>Journal</h3>
+<p><span class="mono">renderJournal(mode, task, turns, finalCode, hash)</span> returns markdown and JSON. The hash is SHA-256 of the active editor, else of the final code. The web stores <span class="mono">symphony.journal.md</span> and <span class="mono">symphony.journal.json</span> in <span class="mono">localStorage</span> and prints the first 1200 characters. The desktop writes the chosen form next to the project root. Command: <span class="mono">journal</span> or <span class="mono">journal json</span>.</p>
+
+<h2 id="bridge">9. Scanner, bridge, transports</h2>
+<h3>Selectors</h3>
+<p><span class="mono">ai_selectors.json</span> lists five built-in providers: <span class="mono">chatgpt</span>, <span class="mono">claude</span>, <span class="mono">gemini</span>, <span class="mono">deepseek</span>, <span class="mono">groq</span>. Each has input, submit, stop, assistantMessages, codeBlocks, ready, and streaming groups. <span class="mono">streaming.stableMs</span> must be a number greater than 0. A scanned seat uses the same shape plus the captured HTML.</p>
+<p>The page script pastes through the native value setter or a paste-plus-input pair, submits, and waits until a MutationObserver has been quiet for <span class="mono">stableMs</span> and the stop control is gone. Prompts are passed as JSON literals. Never concatenate the prompt into the script.</p>
+<h3>Scanner</h3>
+<p><span class="mono">InterfaceScanner::scanHtml</span> / <span class="mono">scanDocument</span> names the composer, send control, stop control, assistant transcript, and code block. It refuses an empty name, a missing body, a missing composer, a missing send control, or a missing transcript. Stop may be absent. A hit is always recorded for stop, with confidence <span class="mono">MISSING</span> when there is no selector.</p>
+<p><span class="mono">matchConfidence(selector, score)</span>:</p>
+<ul>
+  <li><span class="mono">MISSING</span> if the selector is empty or the score is ≤ 0.</li>
+  <li><span class="mono">EXACT</span> if the selector contains <span class="mono">#</span>.</li>
+  <li><span class="mono">HEURISTIC</span> otherwise.</li>
+</ul>
+<p>Built-in names cannot be saved as custom seats. The handler report line is <span class="mono">role confidence selector</span>. Northwind's composer is <span class="mono">textarea#nw-box</span> and must stay EXACT. Ledger must keep its aria-label selectors. The inject preview is a sandboxed document with no scripts. Highlight the match with a CSS rule, not a page script. Reject selectors that contain braces or angle brackets before putting them in that style block.</p>
+<h3>WebEngine seam</h3>
+<p><span class="mono">DomBridge::setRunner</span> accepts any <span class="mono">ScriptRunner</span>. <span class="mono">attach(QWebEnginePage*)</span> is only compiled when <span class="mono">SYMPHONY_HAS_WEBENGINE</span> is set. It holds a <span class="mono">QPointer</span> and calls <span class="mono">runJavaScript</span>. <span class="mono">HandlerDock::attachBridge(id, bridge)</span> registers that bridge on the dock transport.</p>
+<div class="gap">
+  <strong>Unfinished.</strong> No <span class="mono">QWebEngineView</span> is constructed. <span class="mono">MainWindow</span> never calls <span class="mono">attachBridge</span>. Profiles, cookies, and <span class="mono">hibernateWhenHidden</span> are unused. Enabling the CMake option does not open ChatGPT. The next change is a view per seat, a profile named from <span class="mono">profileName</span>, and <span class="mono">attach</span> plus <span class="mono">attachBridge</span> after the page loads. Until then, document the bench as the real desktop behavior.
+</div>
+<p>On the web, a saved scan is driven inside a hidden iframe (<span class="mono">data-ai-stage</span>) by <span class="mono">driveScannedProvider</span>. The iframe is positioned off-screen with a real size so hit targets resolve. Seed assistant nodes are removed before the watch starts, or the probe completes on the sample. Form submit is cancelled so the iframe does not navigate.</p>
+
+<h2 id="editor">10. Editor, diff, palette</h2>
+<p><span class="mono">unifiedDiff(before, after, file)</span> is an LCS line diff. Each side is capped at 200 lines. Trailing empty lines are dropped. The header is <span class="mono">--- a/{file}</span> and <span class="mono">+++ b/{file}</span>. It does not call an external diff. The desktop copy is <span class="mono">DiffEngine.cpp</span>. The web copy is <span class="mono">src/lib/diff-engine.ts</span>. Keep the caps and the header identical.</p>
+<p>Landing:</p>
+<ul>
+  <li>Default, and Beginner always: write <span class="mono">landed.cpp</span> (or <span class="mono">.json</span>, <span class="mono">.js</span>, <span class="mono">.cmake</span>, <span class="mono">.txt</span> from the language) into the landed tab. One landed tab is reused.</li>
+  <li>Intermediate and above, when "Land as diff" is on and the mode has a split: store <span class="mono">{base, next, language}</span> and open the split. Do not write the buffer yet.</li>
+</ul>
+<p>The split shows the live buffer on the left and the proposal on the right, with the unified diff under the proposal. <strong>Accept Patch</strong> copies <span class="mono">next</span> into the active tab and marks it dirty. <strong>Discard</strong> drops the patch. <strong>Run Patch</strong> opens the guest on <span class="mono">next</span> without writing the editor. The sim root gets <span class="mono">data-sim-trial="1"</span> and the banner "Trial. Not written to the editor." Accept and discard clear the trial. Changing to a mode without a split clears the patch.</p>
+<p>Desktop twin: <span class="mono">SimDock::preview(fileName, source)</span> runs the candidate and ignores later <span class="mono">setProgram</span> calls until <span class="mono">clearPreview()</span>. <span class="mono">sim trial</span> previews <span class="mono">snapshot().finalCode</span> when that buffer is non-empty. There is no Qt split-patch widget yet. The engine and the dock API are the contract. The web is the visible patch review.</p>
+<p>Symbols for the palette and the symbol tree come from <span class="mono">outlineSymbols</span>. It recognizes C++-style declarations, JSON keys, and a few CMake commands. It skips comments and control-flow names (<span class="mono">if</span>, <span class="mono">for</span>, <span class="mono">return</span>, and the rest of <span class="mono">SKIP_NAME</span>).</p>
+<p>Problems are <span class="mono">scanBuffer</span> plus build diagnostics. <span class="mono">scanBuffer</span> reports unclosed braces and similar local faults, capped at 40. Clicking a problem calls <span class="mono">goto</span> / <span class="mono">focusLine</span>.</p>
+<figure>
+<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Land and trial">
+  <style>
+    .n { fill:#f7f4ec; stroke:#0b6e78; stroke-width:1.1; }
+    .ok { fill:#e7f4ec; stroke:#1d6b45; stroke-width:1.1; }
+    .hot { fill:#e5f3f4; stroke:#0b6e78; stroke-width:1.2; }
+    .bad { fill:#f8e8ea; stroke:#8d2d3a; stroke-width:1.1; }
+    .t { font: 10px "Segoe UI", sans-serif; fill:#1a1d16; }
+    .s { font: 8.5px ui-monospace, Consolas, monospace; fill:#5c6156; }
+    .a { stroke:#8a8172; stroke-width:1.1; fill:none; }
+  </style>
+  <rect class="hot" x="8" y="80" width="112" height="40" rx="4"/>
+  <text class="t" x="24" y="96">codeReady</text>
+  <text class="s" x="24" y="110">final fence</text>
+  <rect class="ok" x="176" y="12" width="168" height="44" rx="4"/>
+  <text class="t" x="192" y="30">New tab</text>
+  <text class="s" x="192" y="44">writes landed.* and stops</text>
+  <rect class="n" x="176" y="78" width="168" height="44" rx="4"/>
+  <text class="t" x="192" y="96">Patch split</text>
+  <text class="s" x="192" y="110">holds base | next</text>
+  <rect class="bad" x="400" y="12" width="132" height="36" rx="4"/>
+  <text class="t" x="438" y="34">Discard</text>
+  <rect class="ok" x="400" y="82" width="132" height="36" rx="4"/>
+  <text class="t" x="424" y="104">Accept Patch</text>
+  <rect class="hot" x="400" y="148" width="132" height="40" rx="4"/>
+  <text class="t" x="426" y="164">Run Patch</text>
+  <text class="s" x="416" y="178">trial, no write</text>
+  <rect class="n" x="564" y="148" width="144" height="40" rx="4"/>
+  <text class="t" x="578" y="164">Guest</text>
+  <text class="s" x="578" y="178">data-sim-trial = 1</text>
+  <path class="a" d="M120 92 H148 V34 H176"/>
+  <path class="a" d="M120 108 H148 V100 H176"/>
+  <path class="a" d="M344 92 H400"/>
+  <path class="a" d="M344 108 C372 108 372 30 400 30"/>
+  <path class="a" d="M344 114 C372 114 372 168 400 168"/>
+  <path class="a" d="M532 168 H564"/>
+</svg>
+<figcaption>Figure 5. Landing. The new-tab path writes immediately and has no Accept step. Only the patch path offers Discard, Accept, and Run Patch. Run Patch is the only arrow into the guest, and it does not write the editor.</figcaption>
+</figure>
+
+<h2 id="guest">11. Guest simulation</h2>
+<p>Three environments, one image runner. <span class="mono">runGuest(environment, fileName, source)</span> does not boot Linux, Harbor, or a handheld. It prints boot lines and then interprets a recognized entry point.</p>
+<table>
+  <tr><th>Id</th><th>Chrome</th><th>Prompt</th></tr>
+  <tr><td>linux</td><td>Null Linux tty</td><td><span class="mono">null$</span></td></tr>
+  <tr><td>harbor</td><td>Desktop window</td><td><span class="mono">harbor$</span></td></tr>
+  <tr><td>deck</td><td>Handheld</td><td><span class="mono">deck$</span></td></tr>
+</table>
+<p>Recognized entries: <span class="mono">clamp_value</span>, <span class="mono">sort_three</span>, <span class="mono">parse_token</span>, <span class="mono">apply_task</span>, and <span class="mono">main</span> (the returned integer; expected 0). Anything else, including <span class="mono">CMakeLists.txt</span>, is verdict <span class="mono">no-entry</span>, exit 1.</p>
+<p>Clamp trials, in order: <span class="mono">(5,0,10)=5</span>, <span class="mono">(-3,0,10)=0</span>, <span class="mono">(40,0,10)=10</span>, <span class="mono">(1,9,4)=4</span>. The last case swaps the range. The fixed image swaps <span class="mono">low</span> and <span class="mono">high</span> when <span class="mono">low > high</span> and must pass all four. The round-1 draft fails three and passes only the swapped-range case, because its comparisons are backwards. Verdict is <span class="mono">passed</span> only when <span class="mono">failed == 0</span>.</p>
+<p><span class="mono">invokeGuest(source, command)</span> answers one call. <span class="mono">clamp_value 15 0 10</span> on the fixed image returns <span class="mono">10</span>. Empty input returns <span class="mono">guest: empty command</span>.</p>
+<p>Web boot is delayed about 420 ms so the status can read <span class="mono">booting</span>. Case rows live outside the log element. If they sit inside the <span class="mono">pre</span>, <span class="mono">innerText</span> appends the call names to the transcript.</p>
+
+<h2 id="self">12. Build, sign, self-update</h2>
+<h3>SHA-256</h3>
+<p><span class="mono">Sha256</span> is an incremental FIPS implementation in-tree. Do not swap in a library. <span class="mono">sign</span> hashes the editor, or <span class="mono">sign text <payload></span>. <span class="mono">sign verify</span> rehashes the same source. A different buffer or a different label is <span class="mono">signature mismatch</span>. Beginner and Intermediate have signing off. Advanced and Developer have it on. The digest is lowercase hex. The known vector used by the verifier is the SHA-256 of one million <span class="mono">a</span> bytes, and of the payload <span class="mono">abc</span>.</p>
+<h3>Build</h3>
+<p>Desktop <span class="mono">BuildRunner</span> is a <span class="mono">QProcess</span> around CMake. The web runner emits the same configure and build script as text and parses a canned diagnostic for <span class="mono">build break</span> (<span class="mono">not declared</span>). Compiler flags are a mode flag. Beginner rejects <span class="mono">-D</span> and <span class="mono">-W</span> tokens with "compiler flags".</p>
+<h3>Self compiler</h3>
+<p>Developer only. <span class="mono">SelfUpdater</span> plans a configure of the project with <span class="mono">-DSYMPHONY_SELF_BUILD=ON</span> into <span class="mono">build/self</span>, builds <span class="mono">devnull-symphony</span>, seals the bytes, and can swap the install target aside to <span class="mono">.prev</span>.</p>
+<table>
+  <tr><th>Command</th><th>Effect</th></tr>
+  <tr><td><span class="mono">self status</span></td><td>State name, or "off in this mode".</td></tr>
+  <tr><td><span class="mono">self plan</span></td><td>Prints the CMake plan. Does not run it.</td></tr>
+  <tr><td><span class="mono">self build</span></td><td>Snapshots the active editor as last-known-good, then starts. Refuses a second build while busy.</td></tr>
+  <tr><td><span class="mono">self apply</span></td><td>Requires state <span class="mono">staged</span>, a matching digest, zero gate problems, and valid JSON.</td></tr>
+  <tr><td><span class="mono">self stop</span></td><td>Cancels the process.</td></tr>
+  <tr><td><span class="mono">self rollback</span></td><td>Restores the LKG bytes into the active editor. Warns <span class="mono">no lkg snapshot</span> if none was taken.</td></tr>
+</table>
+<p><span class="mono">snapshotLkg(label, bytes)</span> stores the bytes and their SHA-256. <span class="mono">setApplyGate(problems, jsonOk)</span> defaults to 0 problems and JSON ok, so a direct <span class="mono">stagePayload</span> plus <span class="mono">apply</span> in the verifier still installs. The window sets the gate from a brace count of the current editor and from the modes and selectors documents having non-empty arrays. The web gate uses the live problems list and a JSON round-trip of those same documents. Order inside <span class="mono">apply</span>: allowed, staged, digest match, then the gate, then the file swap. A tampered binary must still fail with <span class="mono">signature mismatch</span> before the gate is considered.</p>
+<p>Web <span class="mono">self build</span> does not run CMake. It plays the planned script, records the LKG digest, and reaches <span class="mono">staged</span>. Say so in any UI copy. Do not pretend a binary was replaced.</p>
+<figure>
+<svg viewBox="0 0 720 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Self compiler states">
+  <style>
+    .n { fill:#f7f4ec; stroke:#0b6e78; stroke-width:1.1; }
+    .hot { fill:#e5f3f4; stroke:#0b6e78; stroke-width:1.2; }
+    .ok { fill:#e7f4ec; stroke:#1d6b45; stroke-width:1.1; }
+    .bad { fill:#f8e8ea; stroke:#8d2d3a; stroke-width:1.1; }
+    .t { font: 10px "Segoe UI", sans-serif; fill:#1a1d16; }
+  </style>
+  <rect class="n" x="8" y="40" width="80" height="32" rx="4"/><text class="t" x="32" y="60">Idle</text>
+  <rect class="hot" x="110" y="40" width="110" height="32" rx="4"/><text class="t" x="124" y="60">Configuring</text>
+  <rect class="hot" x="242" y="40" width="100" height="32" rx="4"/><text class="t" x="260" y="60">Compiling</text>
+  <rect class="n" x="364" y="40" width="84" height="32" rx="4"/><text class="t" x="384" y="60">Staged</text>
+  <rect class="ok" x="470" y="40" width="84" height="32" rx="4"/><text class="t" x="488" y="60">Applied</text>
+  <rect class="bad" x="580" y="40" width="84" height="32" rx="4"/><text class="t" x="598" y="60">Failed</text>
+  <path d="M88 56 H110 M220 56 H242 M342 56 H364 M448 56 H470" stroke="#8a8172" fill="none" stroke-width="1"/>
+  <text class="t" x="364" y="96">gate after digest: problems, then JSON</text>
+  <text class="t" x="8" y="96">rollback restores LKG bytes into the editor, not into Applied</text>
+</svg>
+<figcaption>Figure 6. Self compiler. Cancelled sits beside Failed and is not drawn. apply refuses unless the state is Staged, the digest matches, the problem count is 0, and JSON is valid. Order is digest first, gate second.</figcaption>
+</figure>
+
+<h2 id="proto">13. LSP, DAP, frames</h2>
+<p>Both clients are <span class="mono">QProcess</span> wrappers. The web sessions are in-memory and only frame the JSON. Beginner returns "lsp is off" and "dap is off". Developer accepts <span class="mono">lsp initialize</span> and <span class="mono">dap launch</span>.</p>
+<p><span class="mono">FrameCodec</span> is a length-prefixed codec shared by the LSP and DAP content streams. <span class="mono">encode</span> / <span class="mono">takeFrame</span> must round-trip a payload and leave the carry buffer empty. Status values include ok and the failure states the console already prints. Do not invent a second framing.</p>
+<p>The desktop does not ship a language server or a debug adapter. <span class="mono">lsp start <program></span> is how an operator points at one. The web cannot spawn that process. Keep the command grammar anyway so the console stays the same.</p>
+
+<h2 id="theme">14. Theme tokens</h2>
+<p>Desktop tokens live in <span class="mono">ThemeEngine</span> and are painted as QSS on the <span class="mono">QApplication</span>. Docks read <span class="mono">color(name)</span> and <span class="mono">monoFont()</span>. Unknown names can be stored with <span class="mono">setToken</span> but do not appear in the generated QSS unless the built-in set names them.</p>
+<p>Web tokens live in <span class="mono">src/styles.css</span> under <span class="mono">@theme</span>: <span class="mono">bg0</span> through <span class="mono">bg4</span>, <span class="mono">fg</span>, <span class="mono">muted</span>, <span class="mono">subtle</span>, <span class="mono">line</span>, <span class="mono">cyan</span>, <span class="mono">violet</span>, <span class="mono">ok</span>, <span class="mono">warn</span>, <span class="mono">danger</span>, plus <span class="mono">--radius-sm</span>, <span class="mono">--radius-md</span>, <span class="mono">--radius-pill</span>. Components use those utilities. Do not put raw hex in JSX. <span class="mono">py-1.5</span> and <span class="mono">px-1.5</span> are scale steps, not arbitrary values.</p>
+<p>The desktop window is frameless and draws its own drag strip. Toggles use <span class="mono">QStyle::StandardPixmap</span> at 32×32 with tooltips. The web uses a small icon set at the same size on a wide viewport. Traffic-light dots are decorative.</p>
+
+<h2 id="commands">15. Console catalog</h2>
+<p>The prompt is <span class="mono">symphony$</span>. Builtins plus the IDE commands:</p>
+<table>
+  <tr><th>Command</th><th>Notes</th></tr>
+  <tr><td><span class="mono">help clear echo pwd ls open goto</span></td><td><span class="mono">goto <line> [column]</span> moves the editor caret.</td></tr>
+  <tr><td><span class="mono">version history mode tabs split</span></td><td><span class="mono">mode</span> with no argument prints the id. <span class="mono">split</span> is refused when the mode flag is off.</td></tr>
+  <tr><td><span class="mono">lsp …</span> <span class="mono">dap …</span></td><td>See section 13. Subcommands are printed by the command itself when arguments are missing.</td></tr>
+  <tr><td><span class="mono">build [status|stop|break|flags…]</span></td><td>Gated by <span class="mono">runBuild</span> and <span class="mono">compilerFlags</span>.</td></tr>
+  <tr><td><span class="mono">sign [text <payload>|verify|status]</span></td><td>Gated by <span class="mono">sha256Signing</span>.</td></tr>
+  <tr><td><span class="mono">self status|plan|build|apply|stop|rollback</span></td><td>Gated by <span class="mono">selfCompiler</span>.</td></tr>
+  <tr><td><span class="mono">journal [json]</span></td><td>Always available. Exports the active debate.</td></tr>
+  <tr><td><span class="mono">sim status|run|trial</span></td><td><span class="mono">trial</span> needs a patch (web) or a non-empty final buffer (desktop).</td></tr>
+</table>
+<p>Register new commands on the desktop in <span class="mono">MainWindow::registerIdeCommands</span> and on the web in <span class="mono">IdeShell</span>'s <span class="mono">command()</span>. Update the web <span class="mono">help</span> string. The desktop help string is generated from the registry.</p>
+
+<h2 id="extend">16. How to extend</h2>
+<h3>A mode flag</h3>
+<ol>
+  <li>Add the boolean or enum to every mode object in <span class="mono">workspace_modes.json</span>. Beginner stays false unless the flag is part of the short layout.</li>
+  <li>Read it in <span class="mono">MainWindow</span> when the mode changes, and in <span class="mono">sideTabs</span> / <span class="mono">bottomTabs</span> / <span class="mono">IdeShell</span>.</li>
+  <li>If the orchestrator must know, copy it into <span class="mono">ModeFrame</span> in both <span class="mono">setActiveMode</span> and <span class="mono">frameFromMode</span>.</li>
+  <li>Add a verifier assertion that beginner rejects the command and the mode that owns the flag accepts it.</li>
+</ol>
+<h3>A provider</h3>
+<ol>
+  <li>Add an object to <span class="mono">ai_selectors.json</span> with all eight groups and <span class="mono">stableMs > 0</span>.</li>
+  <li>Do not give it an id that <span class="mono">slugId</span> could also produce for a custom name you still want to allow, unless you want that name reserved. Built-ins are reserved on purpose. Saving "ChatGPT" must fail.</li>
+  <li>Custom seats are runtime scans. Persist them through <span class="mono">saveCustomAis</span> / the handler's provider list. Do not write them back into the JSON that ships in the qrc.</li>
+</ol>
+<h3>A bench symbol</h3>
+<ol>
+  <li>Add the detector in <span class="mono">symbolFor</span>, the bad draft in <span class="mono">draftFor</span>, and the correction in <span class="mono">fixedFor</span>, in both languages.</li>
+  <li>Teach <span class="mono">GuestRun</span> the same symbol, with at least one case the draft fails and the fix passes.</li>
+  <li>Extend <span class="mono">--verify-config</span>. A bench change that is not in the guest will drift.</li>
+</ol>
+<h3>A source file</h3>
+<ol>
+  <li>Add the <span class="mono">.h</span> and <span class="mono">.cpp</span> to <span class="mono">qt_add_executable</span> in <span class="mono">CMakeLists.txt</span>.</li>
+  <li>Import both with <span class="mono">?raw</span> in <span class="mono">src/lib/core-files.ts</span> and append them to <span class="mono">CORE_FILES</span> in tree order. The web project tree is this list, not the disk.</li>
+</ol>
+<h3>A console command</h3>
+<p>Follow section 15. If it changes a buffer, update the sim program. Desktop <span class="mono">bufferChanged</span> already pushes the editor into <span class="mono">SimDock</span> unless a trial is active.</p>
+
+<h2 id="verify">17. Verification contract</h2>
+<p>Desktop: <span class="mono">./build/devnull-symphony --verify-config</span> must print <span class="mono">symphony-verify: ok</span> and return 0. The assertions that future edits most often break:</p>
+<ul>
+  <li>Beginner rejects 3 panels and 4 rounds. Developer accepts 9 rounds and rejects 13.</li>
+  <li>A paused inject of "use a template and noexcept" reaches the editor as a template marked noexcept.</li>
+  <li>A 3-seat, 2-round clamp debate converges in 3 turns, not 6, and the editor contains the low/high fix.</li>
+  <li>Northwind scans to <span class="mono">textarea#nw-box</span>. Ledger keeps its four aria-label or data-role selectors. A built-in name is rejected.</li>
+  <li>Fixed clamp: verdict <span class="mono">passed</span>, <span class="mono">failed == 0</span>, <span class="mono">passed >= 4</span>. Reversed draft: verdict <span class="mono">failed</span>. CMake: <span class="mono">no-entry</span>. <span class="mono">invokeGuest(..., "clamp_value 15 0 10")</span> is <span class="mono">10</span>.</li>
+  <li>Referee prose on an already-correct clamp starts with <span class="mono">[CONVERGED]</span> and contains <span class="mono">--- a/</span>. <span class="mono">matchConfidence("#id", 1)</span> is <span class="mono">EXACT</span>.</li>
+  <li>Self apply rejects a tampered binary, rejects <span class="mono">setApplyGate(3, true)</span> with <span class="mono">problems block apply</span>, rejects JSON-not-ok, and rollback restores the LKG bytes. An empty updater has no snapshot.</li>
+  <li><span class="mono">SimDock::preview</span> of the fixed clamp reports <span class="mono">passed</span> while previewing. <span class="mono">clearPreview</span> returns the CMake buffer to <span class="mono">no-entry</span>.</li>
+  <li>Beginner disables Sign and Self. Advanced signs <span class="mono">abc</span> and refuses self. Developer prints a plan containing <span class="mono">SYMPHONY_SELF_BUILD=ON</span> and <span class="mono">journal</span> writes <span class="mono">symphony-journal.md</span>.</li>
+  <li>Beginner <span class="mono">brain train</span> and <span class="mono">brain reset</span> contain <span class="mono">off</span>. Developer <span class="mono">brain train</span> contains <span class="mono">trained</span> and <span class="mono">brain recall landed</span> contains <span class="mono">landed</span>.</li>
+  <li><span class="mono">embedText("clamp_value")</span> is 64 dimensions, not all zero, and cosine with itself is at least 0.999. Do not compare it to an unrelated string. 64 buckets can collide.</li>
+  <li>Beginner <span class="mono">cablaAllow</span> denies <span class="mono">brain-train</span>, agent <span class="mono">vault-reveal</span>, and <span class="mono">live-provider</span>. Developer allows <span class="mono">brain-train</span> and <span class="mono">live-provider</span>. <span class="mono">boundContext</span> of eighty a's plus <span class="mono">tail</span> with limit 20 has size at most 20.</li>
+  <li>Settings budget is 12000 before a profile is applied, 900 after Deep Work, 1800 after Swarm. Vault seal and reveal of <span class="mono">sk-local</span> with passphrase <span class="mono">test-pass</span> round-trips. The wrong passphrase does not reveal it.</li>
+  <li><span class="mono">synthesizeDesign("a button dock", {"Send"})</span> QSS contains <span class="mono">QPushButton</span> and the component contains <span class="mono">button</span>.</li>
+  <li>A critic <span class="mono">composeBench</span> with an explicit pulse line contains <span class="mono">lock-free</span> in the prose and not in the code block.</li>
+  <li><span class="mono">runGuest("cass-os", ...)</span> on the fixed clamp is <span class="mono">passed</span> and the boot lines contain <span class="mono">Cass Brain</span> and <span class="mono">cass$</span>.</li>
+</ul>
+<p>Web: <span class="mono">npm run typecheck</span> and <span class="mono">npm run build</span>. Then load the shell at a wide viewport (1280×800) and a narrow one (390×844). The narrow viewport must not scroll sideways. Buttons on the narrow pane are at least 44px tall. The console must be free of uncaught errors. A trial of a landed clamp patch must report <span class="mono">data-sim-status="passed"</span> and <span class="mono">data-sim-trial="1"</span> while the open file is still the pre-accept buffer. Beginner <span class="mono">brain status</span> mentions <span class="mono">chunks</span>, and <span class="mono">brain train</span> is refused. Ctrl+, opens <span class="mono">data-settings-hub</span>. Applying Deep Work stores that profile. The vault seals without printing the secret. A live provider is refused outside Developer. Advanced shows <span class="mono">data-design-canvas</span> and <span class="mono">data-neural-pulse</span>. Beginner does not. Cass OS is a guest button whose prompt is <span class="mono">cass$</span>. The Beginner toolbar does not grow a Settings or Brain button.</p>
+
+<h2 id="gaps">18. Gaps and invariants</h2>
+<div class="gap">
+  <strong>Do not paper over these.</strong> They are the current limits of 0.1.0.
+</div>
+<ul>
+  <li>No <span class="mono">QWebEngineView</span>. Live provider pages are not on screen. The bench is the desktop speaker. Storing a base URL does not contact it.</li>
+  <li><span class="mono">dwmapi</span> is linked on Windows and never called. Drop it or use it for the frameless window. Do not pretend the shadow is implemented.</li>
+  <li>Desktop <span class="mono">CommandPalette</span> and <span class="mono">PatchReview</span> exist in source. This environment has no Qt, so they were not compiled here. Land-as-diff stays off until the operator asks.</li>
+  <li>Seat badges, pin chips, and the token line are web views of the shared snapshot. The desktop status path is the console and the handler dock text.</li>
+  <li>Web build, self, LSP, and DAP do not spawn processes.</li>
+  <li>Guest environments, including <span class="mono">cass-os</span>, are interpreters with a boot banner, not operating systems.</li>
+  <li>The embedder is <span class="mono">local-hash-v1</span>. An ONNX path can be stored. No ONNX runtime is linked or loaded.</li>
+  <li>The vault is a SHA-256 keystream, not AES. Web salt is random. Desktop salt is derived from the passphrase. Each side round-trips itself. Do not interchange sealed blobs across the two trees.</li>
+  <li>Design synthesis is a keyword rule (button, dock, panel), not a model. Neural pulse is one of three fixed critic sentences. It does not rewrite the code block.</li>
+  <li>Swarm does not add a fourth seat. Panel count cannot exceed 3, regardless of the JSON.</li>
+  <li>AUTOUIC is enabled and there are no <span class="mono">.ui</span> files. Layouts are written in C++.</li>
+</ul>
+<p>Invariants that should survive the next change:</p>
+<ul>
+  <li>One JSON file for modes, one for selectors, one bridge script.</li>
+  <li>Beginner's flags stay off. The handler may show pins and badges. It may not show git, problems, or the self compiler as if they were available.</li>
+  <li>Round-1 proposer drafts stay intentionally wrong.</li>
+  <li><span class="mono">[CONVERGED]</span> is a referee signal, and only when the prior block is not the known-bad draft.</li>
+  <li>Apply checks the digest before the problem gate.</li>
+  <li>A trial never writes the editor.</li>
+  <li>New C++ files are listed in CMake and in <span class="mono">CORE_FILES</span>.</li>
+</ul>
+
+<h2 id="symbols">19. Symbol map</h2>
+<p>Change these in pairs.</p>
+<table>
+  <tr><th>Concern</th><th>Desktop</th><th>Web</th></tr>
+  <tr><td>Mode frame</td><td><span class="mono">ModeFrame</span>, <span class="mono">setActiveMode</span></td><td><span class="mono">frameFromMode</span></td></tr>
+  <tr><td>Panel and round caps</td><td><span class="mono">maxPanels</span>, <span class="mono">maxRounds</span></td><td>same names in <span class="mono">orchestrator.ts</span></td></tr>
+  <tr><td>Run</td><td><span class="mono">OrchestratorEngine</span></td><td><span class="mono">Orchestrator</span></td></tr>
+  <tr><td>Bench</td><td><span class="mono">composeBench</span></td><td><span class="mono">composeBench</span></td></tr>
+  <tr><td>Prompt</td><td><span class="mono">promptFor</span>, <span class="mono">wrapPrompt</span></td><td><span class="mono">buildUserPrompt</span>, <span class="mono">wrapPrompt</span></td></tr>
+  <tr><td>Context</td><td><span class="mono">setContext</span></td><td><span class="mono">setContext</span></td></tr>
+  <tr><td>Early stop</td><td><span class="mono">ingestReply</span> + <span class="mono">converged</span></td><td>same</td></tr>
+  <tr><td>Journal</td><td><span class="mono">renderJournal</span></td><td><span class="mono">renderJournal</span></td></tr>
+  <tr><td>Diff</td><td><span class="mono">symphony::unifiedDiff</span></td><td><span class="mono">unifiedDiff</span></td></tr>
+  <tr><td>Scan</td><td><span class="mono">InterfaceScanner</span></td><td><span class="mono">scanDocument</span>, <span class="mono">matchConfidence</span></td></tr>
+  <tr><td>Page script</td><td>qrc <span class="mono">dom_bridge.js</span></td><td>same file, imported raw</td></tr>
+  <tr><td>Guest</td><td><span class="mono">runGuest</span>, <span class="mono">invokeGuest</span></td><td><span class="mono">src/lib/guest-run.ts</span></td></tr>
+  <tr><td>Trial</td><td><span class="mono">SimDock::preview</span></td><td><span class="mono">SimWindow</span> <span class="mono">trial</span></td></tr>
+  <tr><td>Hash</td><td><span class="mono">Sha256</span></td><td><span class="mono">sha256HexBytes</span></td></tr>
+  <tr><td>Self</td><td><span class="mono">SelfUpdater</span></td><td><span class="mono">self-updater.ts</span> plus the shell's LKG ref</td></tr>
+  <tr><td>Shell</td><td><span class="mono">MainWindow</span></td><td><span class="mono">IdeShell</span></td></tr>
+  <tr><td>Project tree</td><td><span class="mono">ProjectTree</span></td><td><span class="mono">CORE_FILES</span></td></tr>
+  <tr><td>CABLA</td><td><span class="mono">cablaAllow</span>, <span class="mono">boundContext</span></td><td><span class="mono">src/lib/cabla.ts</span></td></tr>
+  <tr><td>Embedder</td><td><span class="mono">embedText</span>, <span class="mono">cosine</span>, <span class="mono">pulseLine</span></td><td><span class="mono">src/lib/local-embedder.ts</span></td></tr>
+  <tr><td>Cass Brain</td><td><span class="mono">CassBrain</span></td><td><span class="mono">src/lib/cass-brain.ts</span></td></tr>
+  <tr><td>Settings</td><td><span class="mono">SettingsStore</span>, <span class="mono">SettingsDialog</span></td><td><span class="mono">src/lib/settings-hub.ts</span>, <span class="mono">SettingsHub</span></td></tr>
+  <tr><td>Design</td><td><span class="mono">synthesizeDesign</span>, <span class="mono">DesignDock</span></td><td><span class="mono">src/lib/design-canvas.ts</span>, <span class="mono">DesignCanvas</span></td></tr>
+  <tr><td>Palette</td><td><span class="mono">CommandPalette</span></td><td>Ctrl+K overlay in <span class="mono">IdeShell</span></td></tr>
+  <tr><td>Patch review</td><td><span class="mono">PatchReview</span></td><td>Accept, Run Patch, Discard in the editor</td></tr>
+  <tr><td>Cass guest</td><td><span class="mono">runGuest("cass-os")</span></td><td><span class="mono">GuestId</span> <span class="mono">cass-os</span></td></tr>
+</table>
+<p class="small">End of the pair table. The plates and the wiring notes that follow are part of the same contract.</p>
+
+<h2 id="plates">20. Schematic plates</h2>
+<h3>Twin programs</h3>
+<figure>
+<svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desktop and web twins">
+  <style>
+    .box { fill:#f7f4ec; stroke:#0b6e78; stroke-width:1.2; }
+    .shared { fill:#e5f3f4; stroke:#0b6e78; stroke-width:1.2; }
+    .t { font: 11px "Segoe UI", sans-serif; fill:#1a1d16; }
+    .s { font: 9px ui-monospace, Consolas, monospace; fill:#5c6156; }
+  </style>
+  <rect class="shared" x="230" y="12" width="260" height="52" rx="4"/>
+  <text class="t" x="248" y="32">workspace_modes.json</text>
+  <text class="t" x="256" y="50">ai_selectors.json + dom_bridge.js</text>
+  <rect class="box" x="16" y="90" width="300" height="104" rx="4"/>
+  <text class="t" x="28" y="112">Desktop  symphony/</text>
+  <text class="s" x="28" y="132">MainWindow  OrchestratorEngine</text>
+  <text class="s" x="28" y="148">DomBridge  SimDock  SelfUpdater</text>
+  <text class="s" x="28" y="164">Qt 6 Widgets. Bench until a page is attached.</text>
+  <rect class="box" x="404" y="90" width="300" height="104" rx="4"/>
+  <text class="t" x="416" y="112">Preview  src/</text>
+  <text class="s" x="416" y="132">IdeShell  Orchestrator</text>
+  <text class="s" x="416" y="148">scanDocument  SimWindow  self-updater.ts</text>
+  <text class="s" x="416" y="164">React. Same verdicts. No live model.</text>
+  <path d="M360 64 V80 H166 V90" stroke="#8a8172" fill="none"/>
+  <path d="M360 64 V80 H554 V90" stroke="#8a8172" fill="none"/>
+</svg>
+<figcaption>Figure 7. One contract, two bodies. A change to a verdict, a cap, a prompt token, or a confidence rule is not done until both boxes implement it.</figcaption>
+</figure>
+<h3>Who speaks</h3>
+<figure>
+<svg viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transport selection">
+  <style>
+    .d { fill:#fffdf8; stroke:#0b6e78; stroke-width:1.1; }
+    .n { fill:#f7f4ec; stroke:#8a8172; stroke-width:1; }
+    .t { font: 10px "Segoe UI", sans-serif; fill:#1a1d16; }
+  </style>
+  <polygon class="d" points="360,8 470,40 360,72 250,40"/>
+  <text class="t" x="292" y="44">bridge for this id?</text>
+  <rect class="n" x="16" y="96" width="200" height="40" rx="4"/>
+  <text class="t" x="28" y="120">DomBridge.runJavaScript</text>
+  <rect class="n" x="250" y="96" width="210" height="40" rx="4"/>
+  <text class="t" x="262" y="120">iframe scan (web only)</text>
+  <rect class="n" x="494" y="96" width="210" height="40" rx="4"/>
+  <text class="t" x="520" y="120">composeBench</text>
+  <path d="M300 72 L116 96" stroke="#8a8172" fill="none"/>
+  <path d="M360 72 V96" stroke="#8a8172" fill="none"/>
+  <path d="M420 72 L599 96" stroke="#8a8172" fill="none"/>
+  <text class="t" x="40" y="90">yes, page attached</text>
+  <text class="t" x="300" y="90">saved HTML</text>
+  <text class="t" x="560" y="90">otherwise</text>
+</svg>
+<figcaption>Figure 8. Speaker selection. On the desktop the middle box does not exist. attachBridge was never called, so every seat takes the right-hand path.</figcaption>
+</figure>
+<h3>Module dependencies</h3>
+<pre>main
+  └─ ThemeEngine.install
+  └─ MainWindow
+       ├─ EditorTabs ── CodeEditor ── SyntaxHighlighter
+       ├─ ProjectTree
+       ├─ ConsoleDock ── command registry
+       ├─ HandlerDock ── OrchestratorEngine ── PanelTransport
+       │                 └─ DebateJournal
+       │                 └─ DiffEngine          (referee diff)
+       │                 └─ DomBridge           (optional page)
+       │                      └─ InterfaceScanner
+       ├─ SimDock ── GuestRun          (linux, harbor, deck, cass-os)
+       ├─ BrainDock ── CassBrain ── LocalEmbedder
+       ├─ DesignDock ── synthesizeDesign
+       ├─ CommandPalette
+       ├─ SettingsDialog ── SettingsStore ── Sha256
+       ├─ PatchReview ── DiffEngine
+       ├─ BuildRunner
+       ├─ ArtifactSigner ── Sha256
+       ├─ SelfUpdater ── Sha256
+       ├─ LspClient ── FrameCodec
+       └─ DapClient ── FrameCodec</pre>
+<p>Arrows are ownership or a direct call, not a signal. <span class="mono">PanelTransport</span> is the only virtual seam in the debate path. Do not add a second orchestrator beside <span class="mono">OrchestratorEngine</span>.</p>
+
+<h2 id="signals">21. Signals, storage, conventions</h2>
+<h3>Qt signals that the shell must keep</h3>
+<table>
+  <tr><th>Source</th><th>Signal</th><th>Consumer</th></tr>
+  <tr><td>OrchestratorEngine</td><td><span class="mono">stateChanged(int)</span></td><td>Handler dock badge and status line.</td></tr>
+  <tr><td>OrchestratorEngine</td><td><span class="mono">turnPosted(round, seat, id)</span></td><td>Transcript row.</td></tr>
+  <tr><td>OrchestratorEngine</td><td><span class="mono">codeReady(code, language)</span></td><td>Land path in section 10.</td></tr>
+  <tr><td>OrchestratorEngine</td><td><span class="mono">engineFailed(reason)</span></td><td>Console and dock error. Do not land.</td></tr>
+  <tr><td>DomBridge</td><td><span class="mono">resultReady</span> / <span class="mono">bridgeFailed</span></td><td>Must become <span class="mono">ingestReply</span> / <span class="mono">ingestFailure</span>.</td></tr>
+  <tr><td>BuildRunner, SelfUpdater</td><td><span class="mono">outputLine</span>, <span class="mono">finished</span></td><td>Console. Self also <span class="mono">stateChanged</span>.</td></tr>
+  <tr><td>EditorTabs</td><td><span class="mono">bufferChanged</span></td><td>Push the program into SimDock unless a trial is held.</td></tr>
+  <tr><td>ConsoleDock</td><td><span class="mono">openRequested</span>, <span class="mono">goToRequested</span></td><td>Tree and editor.</td></tr>
+  <tr><td>ThemeEngine</td><td><span class="mono">themeChanged</span></td><td>Repaint docks that read <span class="mono">color(name)</span>.</td></tr>
+</table>
+<p>The web <span class="mono">Orchestrator</span> takes one <span class="mono">changed()</span> callback. <span class="mono">HandlerDock</span> passes a revision bump and reads <span class="mono">snapshot()</span> on the next render. It lands when the state is <span class="mono">complete</span> and <span class="mono">finalCode</span> is new. There are no per-signal callbacks. Web state names are <span class="mono">idle</span>, <span class="mono">arming</span>, <span class="mono">awaiting</span>, <span class="mono">paused</span>, <span class="mono">extracting</span>, <span class="mono">complete</span>, <span class="mono">failed</span>, <span class="mono">cancelled</span>, in that order, matching the desktop enum. <span class="mono">data-orch-state</span> is that string.</p>
+<h3>Browser storage</h3>
+<table>
+  <tr><th>Key</th><th>Contents</th></tr>
+  <tr><td><span class="mono">symphony.custom-ais</span></td><td>JSON array of saved scans. Not written back into <span class="mono">ai_selectors.json</span>.</td></tr>
+  <tr><td><span class="mono">symphony.journal.md</span></td><td>Last <span class="mono">journal</span> export, markdown.</td></tr>
+  <tr><td><span class="mono">symphony.journal.json</span></td><td>Same export, JSON. Desktop writes files beside the project root instead.</td></tr>
+  <tr><td><span class="mono">symphony.settings.v1</span></td><td>Profile, provider registry, ONNX path (stored only), vault salt and sealed blobs. Web only. Desktop keeps the same store in process memory.</td></tr>
+  <tr><td><span class="mono">symphony.brain.v1</span></td><td>Cass Brain chunks and weights. Web only. Desktop <span class="mono">CassBrain</span> is in-process.</td></tr>
+</table>
+<p>Mode, open tabs, and the patch are in memory. A reload returns to Beginner and <span class="mono">CMakeLists.txt</span>. Do not persist the editor into the host database.</p>
+<h3>Conventions for the next change</h3>
+<ul>
+  <li>C++20. <span class="mono">CMAKE_CXX_EXTENSIONS OFF</span>. Warnings are <span class="mono">-Wall -Wextra -Wpedantic -Wshadow</span>, or <span class="mono">/W4 /permissive-</span> on MSVC. IPO is on for Release when the compiler allows it.</li>
+  <li>Namespace <span class="mono">symphony</span>. Errors are <span class="mono">QString* error</span> out-parameters, not exceptions across the Qt boundary. Methods that can fail are <span class="mono">[[nodiscard]]</span>.</li>
+  <li>Qt owns widgets through the parent pointer. <span class="mono">PanelTransport</span> is not a <span class="mono">QObject</span>. The dock owns the concrete transport.</li>
+  <li>Headers live next to their <span class="mono">.cpp</span>. Includes from other modules use the path from <span class="mono">src/</span>, for example <span class="mono">editor/DiffEngine.h</span>.</li>
+  <li>Do not add a <span class="mono">.ui</span> file. AUTOUIC is on, but layouts are written in C++.</li>
+  <li>Web components use the tokens in <span class="mono">src/styles.css</span>. No raw hex in JSX. Keep every <span class="mono">data-*</span> hook named in section 6.</li>
+  <li>Desktop chrome controls are 32px. The narrow web pane uses at least 44px. Do not shrink the narrow pane to match the desktop.</li>
+  <li>Revise this manual in the same change that changes a contract in sections 5, 7, 8, 11, 12, 17, or 22.</li>
+</ul>
+
+<h2 id="cabla">22. CABLA, Cass Brain, settings</h2>
+<p>CABLA is the gate in front of every new capability. <span class="mono">cablaAllow(actor, view, cap)</span> is the same decision in <span class="mono">src/lib/cabla.ts</span> and <span class="mono">symphony/src/brain/Cabla.cpp</span>. Actors are <span class="mono">operator</span> and <span class="mono">agent</span>. An agent never receives <span class="mono">vault-reveal</span>.</p>
+<table>
+  <tr><th>Capability</th><th>Who passes</th></tr>
+  <tr><td>debate, trial, land</td><td>Every mode. A trial still does not write the editor. A land into the buffer still needs Accept when the patch is open.</td></tr>
+  <tr><td>sign, self-apply, inject</td><td>The existing mode flags.</td></tr>
+  <tr><td>brain-train</td><td>Not Beginner.</td></tr>
+  <tr><td>brain-reset</td><td>Advanced and Developer.</td></tr>
+  <tr><td>design-generate, design-apply</td><td><span class="mono">designCanvas</span>. Advanced and Developer.</td></tr>
+  <tr><td>neural-pulse</td><td><span class="mono">neuralPulse</span>. Advanced and Developer.</td></tr>
+  <tr><td>live-provider</td><td>Developer only. The endpoint is stored. Nothing is contacted.</td></tr>
+</table>
+<p><span class="mono">boundContext</span> concatenates pinned tabs, problems, git, and at most three memory hits, then stops at the profile budget. Before a profile is applied the budget is 12000 characters, which does not shrink the old pin block. Embedded C++ is 1200. Swarm is 1800. Deep Work is 900. Swarm does not add a fourth seat. The panel cap stays 2..3.</p>
+<p><span class="mono">mutationGate</span> states the write rule in one sentence: a trial does not write, self apply needs a digest and a human, an editor write needs an explicit accept.</p>
+<h3>Settings hub</h3>
+<p>Open it with Ctrl+, or Cmd+, or the palette, or <span class="mono">settings</span>. It is not a Beginner toolbar button. Three profiles: Embedded C++, AI Agent Swarm, Minimalist Deep Work. Applying one stores <span class="mono">profileApplied</span> and the budget above. Until then the temperature bias from the profile is 0.</p>
+<p>The vault seals a secret with a SHA-256 keystream. Block <span class="mono">i</span> is the raw SHA-256 of <span class="mono">passphrase:salt:i</span>, XORed with the plaintext. The check is SHA-256 of <span class="mono">passphrase:salt:passkey</span>. An optional passkey is stored only as a digest. This is not AES. The console log line is the label and the first 12 hex digits of the ciphertext digest, never the secret. Agents cannot reveal it.</p>
+<p>The provider registry keeps a display name, base URL, rate, profile name, and a live flag. Live is refused outside Developer. The URL is not fetched.</p>
+<h3>Embedder</h3>
+<p>Id <span class="mono">local-hash-v1</span>. 64 dimensions. Tokens are <span class="mono">[a-z0-9_]+</span>. Each token is FNV-1a 32, bucket <span class="mono">hash % 64</span>, sign from the low bit, then L2-normalized. The same function is <span class="mono">embedText</span> on both sides. An ONNX path can be typed into settings. No ONNX runtime is linked, so the path is not loaded. Say that in the UI. Do not pretend a model ran.</p>
+<h3>Cass Brain</h3>
+<p>Class <span class="mono">CassBrain</span> and <span class="mono">src/lib/cass-brain.ts</span>. <span class="mono">train</span> keeps up to 48 chunks of 400 characters. <span class="mono">recall</span> returns the top 3 with cosine above 0.05. <span class="mono">predict</span> suggests a pin from braces, <span class="mono">clamp_value</span>, or the caret. It does not pin by itself. <span class="mono">note</span> moves <span class="mono">temperatureBias</span> inside −0.2..0.2 from converge, reject, trial, and build results. <span class="mono">tunedTemperature</span> adds that bias to the mode temperature. The guest <span class="mono">cass-os</span> prints a Cass Brain banner and the prompt <span class="mono">cass$</span>. It runs the same image as the other guests. It is not an operating system.</p>
+<p>Commands: <span class="mono">brain status</span>, <span class="mono">brain train</span>, <span class="mono">brain recall <query></span>, <span class="mono">brain reset</span>, <span class="mono">brain dock</span>, and on the desktop <span class="mono">brain pulse</span>. Beginner can status and recall. The dock stays hidden until asked, so the Beginner chrome does not grow.</p>
+<h3>Neural pulse</h3>
+<p>When the mode allows it and the operator turns it on, the critic prose gains one line from a fixed list of three (lock-free queue, split the frame codec, explicit state machine), chosen by FNV of the task. The code block does not change. Default is off, so the clamp debate still converges in 3 turns.</p>
+<h3>Design canvas</h3>
+<p>Bottom tab Design when <span class="mono">designCanvas</span> is on. The operator describes a surface and names boxes. <span class="mono">synthesizeDesign</span> emits QSS and a small component from keywords (button, dock, panel). Generate does not write. Apply QSS or Apply component is the human gate and opens an editor tab. The preview is a static document. Desktop: <span class="mono">DesignDock</span>, hidden until the palette opens it. <span class="mono">PatchReview</span> is the native side-by-side review. <span class="mono">CommandPalette</span> opens with Ctrl+K. Land-as-diff stays off until the operator asks, so <span class="mono">codeReady</span> still writes the editor by default.</p>
+<figure>
+<svg viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CABLA gate">
+  <style>
+    .b { fill:#f7f4ec; stroke:#0b6e78; stroke-width:1.2; }
+    .t { font: 11px sans-serif; fill:#1a1d16; }
+    .s { font: 9px ui-monospace, monospace; fill:#5c6156; }
+  </style>
+  <rect class="b" x="16" y="40" width="140" height="52" rx="4"/>
+  <text class="t" x="28" y="62">Operator or agent</text>
+  <text class="s" x="28" y="78">capability</text>
+  <rect class="b" x="200" y="40" width="150" height="52" rx="4"/>
+  <text class="t" x="212" y="62">cablaAllow</text>
+  <text class="s" x="212" y="78">mode flags</text>
+  <rect class="b" x="394" y="16" width="140" height="44" rx="4"/>
+  <text class="t" x="406" y="42">Refuse</text>
+  <rect class="b" x="394" y="78" width="140" height="44" rx="4"/>
+  <text class="t" x="406" y="104">Sandbox or gate</text>
+  <rect class="b" x="560" y="78" width="140" height="44" rx="4"/>
+  <text class="t" x="572" y="104">Editor or guest</text>
+</svg>
+<figcaption>Figure 9. CABLA. A refused capability stops. An allowed trial stays in the guest. An allowed write still waits for Accept, a digest, or the operator's Apply button.</figcaption>
+</figure>
+<p class="small">End of manual. Version 0.1.0. Document date 13 November 2026.</p>
+
+</body>
+</html>

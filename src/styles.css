@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg0: #07080c;
+  --color-bg1: #0c0e14;
+  --color-bg2: #12151c;
+  --color-bg3: #1a1e28;
+  --color-bg4: #222734;
+  --color-fg: #e7e9ef;
+  --color-muted: #8b93a7;
+  --color-subtle: #5c6478;
+  --color-line: #232836;
+  --color-line-strong: #2e3544;
+  --color-cyan: #3ee0ff;
+  --color-cyan-fg: #062026;
+  --color-violet: #a78bfa;
+  --color-danger: #fb7185;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg0);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+}
+
+.shell-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+.shell-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.shell-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: var(--radius-pill);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-fade {
+    transition: none;
+  }
+}

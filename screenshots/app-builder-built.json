@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "/dev/null: Symphony",
+      "hasCanvas": false,
+      "bodyTextLen": 6879,
+      "bodyTextHash": "ecd34c9f0aea6012bb3aa37dadb0edd48c3cfe32ab2c78d8921c27b84c745e5b",
+      "bodyTextPrefix": "Build Sign Self /dev/null: Symphony Beginner Intermediate Advanc",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "/dev/null: Symphony",
+      "hasCanvas": false,
+      "bodyTextLen": 5123,
+      "bodyTextHash": "e39876cdf49f0afd0ecc37495d3627c9b66bdb85143e3611b1cd407f9b2a3d46",
+      "bodyTextPrefix": "Build Sign Self Cmd /dev/null: Symphony Beginner Intermediate Ad",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "schema": "symphony.ai-selectors.v1",
+  "paste": {
+    "method": "clipboard-then-paste-event",
+    "settleMs": 40,
+    "inputEvent": true,
+    "clearBeforePaste": true
+  },
+  "observer": {
+    "subtree": true,
+    "childList": true,
+    "characterData": true,
+    "attributes": false
+  },
+  "codeFence": {
+    "open": "```",
+    "preferLanguage": ["cpp", "c++", "cmake", "json", "text"],
+    "extract": "last-complete-fence"
+  },
+  "providers": [
+    {
+      "id": "chatgpt",
+      "displayName": "ChatGPT",
+      "vendor": "OpenAI",
+      "startUrl": "https://chatgpt.com/",
+      "profileName": "symphony-chatgpt",
+      "hibernateWhenHidden": true,
+      "input": {
+        "kind": "auto",
+        "selectors": [
+          "textarea#prompt-textarea",
+          "div#prompt-textarea[contenteditable='true']",
+          "div#prompt-textarea"
+        ]
+      },
+      "submit": {
+        "selectors": [
+          "button[data-testid='send-button']",
+          "button[data-testid='composer-send-button']",
+          "button[aria-label='Send prompt']"
+        ],
+        "fallback": "enter",
+        "modifier": "none"
+      },
+      "stop": {
+        "selectors": [
+          "button[data-testid='stop-button']",
+          "button[aria-label='Stop streaming']"
+        ]
+      },
+      "assistantMessages": {
+        "selectors": [
+          "[data-message-author-role='assistant']",
+          "div.agent-turn"
+        ]
+      },
+      "codeBlocks": {
+        "selectors": [
+          "[data-message-author-role='assistant'] pre code",
+          "pre code"
+        ]
+      },
+      "ready": {
+        "selectors": [
+          "textarea#prompt-textarea",
+          "div#prompt-textarea"
+        ]
+      },
+      "streaming": {
+        "selectors": [
+          "button[data-testid='stop-button']"
+        ],
+        "stableMs": 700
+      }
+    },
+    {
+      "id": "claude",
+      "displayName": "Claude",
+      "vendor": "Anthropic",
+      "startUrl": "https://claude.ai/new",
+      "profileName": "symphony-claude",
+      "hibernateWhenHidden": true,
+      "input": {
+        "kind": "contenteditable",
+        "selectors": [
+          "div.ProseMirror[contenteditable='true']",
+          "fieldset div[contenteditable='true']",
+          "div[contenteditable='true'][role='textbox']"
+        ]
+      },
+      "submit": {
+        "selectors": [
+          "button[aria-label='Send message']",
+          "button[aria-label='Send Message']",
+          "button[aria-label='Send']"
+        ],
+        "fallback": "enter",
+        "modifier": "none"
+      },
+      "stop": {
+        "selectors": [
+          "button[aria-label='Stop response']",
+          "button[aria-label='Stop']"
+        ]
+      },
+      "assistantMessages": {
+        "selectors": [
+          "[data-testid='assistant-message']",
+          "div.font-claude-response",
+          "[data-is-streaming]"
+        ]
+      },
+      "codeBlocks": {
+        "selectors": [
+          "[data-testid='assistant-message'] pre code",
+          "div.font-claude-response pre code",
+          "pre code"
+        ]
+      },
+      "ready": {
+        "selectors": [
+          "div.ProseMirror[contenteditable='true']",
+          "div[contenteditable='true'][role='textbox']"
+        ]
+      },
+      "streaming": {
+        "selectors": [
+          "button[aria-label='Stop response']",
+          "[data-is-streaming='true']"
+        ],
+        "stableMs": 800
+      }
+    },
+    {
+      "id": "gemini",
+      "displayName": "Gemini",
+      "vendor": "Google",
+      "startUrl": "https://gemini.google.com/app",
+      "profileName": "symphony-gemini",
+      "hibernateWhenHidden": true,
+      "input": {
+        "kind": "contenteditable",
+        "selectors": [
+          "rich-textarea div.ql-editor[contenteditable='true']",
+          "div.ql-editor[aria-label='Enter a prompt here']",
+          "div[contenteditable='true'][role='textbox']"
+        ]
+      },
+      "submit": {
+        "selectors": [
+          "button[aria-label='Send message']",
+          "button[aria-label='Submit']",
+          "button.send-button"
+        ],
+        "fallback": "enter",
+        "modifier": "none"
+      },
+      "stop": {
+        "selectors": [
+          "button[aria-label='Stop response']",
+          "button[aria-label='Stop']"
+        ]
+      },
+      "assistantMessages": {
+        "selectors": [
+          "message-content.model-response-text",
+          "model-response message-content",
+          ".markdown.markdown-main-panel"
+        ]
+      },
+      "codeBlocks": {
+        "selectors": [
+          "message-content.model-response-text pre code",
+          "model-response pre code",
+          "pre code"
+        ]
+      },
+      "ready": {
+        "selectors": [
+          "div.ql-editor[contenteditable='true']",
+          "rich-textarea"
+        ]
+      },
+      "streaming": {
+        "selectors": [
+          "button[aria-label='Stop response']",
+          ".response-footer .stop-button"
+        ],
+        "stableMs": 800
+      }
+    },
+    {
+      "id": "deepseek",
+      "displayName": "DeepSeek",
+      "vendor": "DeepSeek",
+      "startUrl": "https://chat.deepseek.com/",
+      "profileName": "symphony-deepseek",
+      "hibernateWhenHidden": true,
+      "input": {
+        "kind": "textarea",
+        "selectors": [
+          "textarea#chat-input",
+          "textarea[placeholder*='DeepSeek']",
+          "textarea"
+        ]
+      },
+      "submit": {
+        "selectors": [
+          "button[aria-label='Send']",
+          "button[aria-label='Send message']",
+          "div[role='button'][class*='send']"
+        ],
+        "fallback": "enter",
+        "modifier": "none"
+      },
+      "stop": {
+        "selectors": [
+          "button[aria-label='Stop']",
+          "div[role='button'][aria-label*='Stop']"
+        ]
+      },
+      "assistantMessages": {
+        "selectors": [
+          ".ds-markdown",
+          "div[class*='ds-markdown']",
+          ".markdown-body"
+        ]
+      },
+      "codeBlocks": {
+        "selectors": [
+          ".ds-markdown pre code",
+          "div[class*='ds-markdown'] pre code",
+          "pre code"
+        ]
+      },
+      "ready": {
+        "selectors": [
+          "textarea#chat-input",
+          "textarea"
+        ]
+      },
+      "streaming": {
+        "selectors": [
+          "button[aria-label='Stop']",
+          "div[class*='stop-']"
+        ],
+        "stableMs": 700
+      }
+    },
+    {
+      "id": "groq",
+      "displayName": "Groq",
+      "vendor": "Groq",
+      "startUrl": "https://console.groq.com/playground",
+      "profileName": "symphony-groq",
+      "hibernateWhenHidden": true,
+      "input": {
+        "kind": "textarea",
+        "selectors": [
+          "textarea[name='userMessage']",
+          "form textarea",
+          "textarea"
+        ]
+      },
+      "submit": {
+        "selectors": [
+          "button[type='submit']",
+          "button[aria-label='Submit']",
+          "button[aria-label='Send']"
+        ],
+        "fallback": "enter",
+        "modifier": "ctrl"
+      },
+      "stop": {
+        "selectors": [
+          "button[aria-label='Stop']",
+          "button[aria-label='Cancel']"
+        ]
+      },
+      "assistantMessages": {
+        "selectors": [
+          "[data-role='assistant']",
+          ".assistant-message",
+          "pre.output"
+        ]
+      },
+      "codeBlocks": {
+        "selectors": [
+          "[data-role='assistant'] pre code",
+          "pre code",
+          "pre"
+        ]
+      },
+      "ready": {
+        "selectors": [
+          "textarea[name='userMessage']",
+          "form textarea",
+          "textarea"
+        ]
+      },
+      "streaming": {
+        "selectors": [
+          "button[aria-label='Stop']",
+          "[data-streaming='true']"
+        ],
+        "stableMs": 600
+      }
+    }
+  ]
+}

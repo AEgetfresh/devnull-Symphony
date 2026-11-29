@@ -1,0 +1,8 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+  <qresource prefix="/symphony">
+    <file alias="config/workspace_modes.json">config/workspace_modes.json</file>
+    <file alias="config/ai_selectors.json">config/ai_selectors.json</file>
+    <file alias="bridge/dom_bridge.js">bridge/dom_bridge.js</file>
+  </qresource>
+</RCC>
