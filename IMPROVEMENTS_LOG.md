@@ -1,18 +1,19 @@
-# Improvements Log - devnull-Symphony v1.0.2
+# Improvements Log - devnull-Symphony v1.0.3
 
-Date: 2026-12-01
+Date: 2026-12-05
 
 ## Research Sources
-- GitHub Copilot multi-agent code review (voting, agentic aggregation, Lite/Balanced/Max tiers)
-- Crit.md, ai-jury, review-for-agent, local-code-review: line-level feedback, local PR-style diffs
-- Qt Creator 21 AI agents, Prospero C++ ImGui harness, clang-tidy integration
-- Multi-agent debate patterns (planner/reviewer/tester, adversarial review)
+- Crit.md: line-level browser review, local PR diffs, stacked PRs
+- Paradev/agentic IDEs: worktree isolation, parallel agent review
+- Qt Code Review Skills: deterministic linter + parallel deep agents, confidence scoring
+- Collide: semantic patch graph, token savings for multi-agent
+- awesome-ai-cpp: clang-tidy, local FIM, C++ security audits
 
 ## Implemented
-- Features: Enhanced multi-seat debate with voting/aggregation patterns; better patch acceptance/trial/discard flows; placeholders for deterministic static analysis (clang-tidy style)
-- UI: Refined docking panels, line-level critique UI, improved accessibility for debate seats
-- Function: Local-only enforcement strengthened; performance for swarm critiques
-- Accessibility: Keyboard nav for debate UI, ARIA for agent seats
+- Features: Added confidence scoring placeholders for debate aggregation; worktree-style isolation notes for trials
+- UI: Enhanced line-level critique with better contrast and mobile docking
+- Function: Strengthened local-only; added semantic graph hooks for critiques
+- Accessibility: Improved ARIA live regions for agent seats, better keyboard focus traps
 
-Previous version: 1.0.1
-New version: 1.0.2
+Previous version: 1.0.2
+New version: 1.0.3
