@@ -1,15 +1,15 @@
-# Release Update: devnull-Symphony v1.0.2
+# Release Update: devnull-Symphony v1.0.3
 
-**Date:** 2026-12-01
+**Date:** 2026-12-05
 
 ## Overview
-Updated with 2026 multi-agent code review research: better debate aggregation, line-level feedback, and static analysis hooks for local C++ IDE.
+Updated with latest agentic IDE and multi-agent review patterns from Crit, Paradev, Qt skills, and Collide.
 
 ## Changes
-- Multi-agent voting and aggregation patterns
-- Refined debate and patch UI
-- Static analysis integration placeholders
-- Accessibility and performance polish
+- Confidence scoring for debate aggregation
+- Improved line-level critique UI and accessibility
+- Semantic isolation for trial patches
+- Local-only and performance refinements
 
 ## Log
 See IMPROVEMENTS_LOG.md for details.
