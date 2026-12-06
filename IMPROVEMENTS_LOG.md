@@ -1,19 +1,17 @@
-# Improvements Log - devnull-Symphony v1.0.3
+# Improvements Log - devnull-Symphony v1.1.0
 
-Date: 2026-12-05
+Date: 2026-12-06
 
 ## Research Sources
-- Crit.md: line-level browser review, local PR diffs, stacked PRs
-- Paradev/agentic IDEs: worktree isolation, parallel agent review
-- Qt Code Review Skills: deterministic linter + parallel deep agents, confidence scoring
-- Collide: semantic patch graph, token savings for multi-agent
-- awesome-ai-cpp: clang-tidy, local FIM, C++ security audits
+- Agentic IDE patterns: worktree isolation, parallel reviews, confidence scoring
+- UI for multi-seat debates: better docking, line-level highlights
+- Local C++ tools: security audits, semantic diffs
 
 ## Implemented
-- Features: Added confidence scoring placeholders for debate aggregation; worktree-style isolation notes for trials
-- UI: Enhanced line-level critique with better contrast and mobile docking
-- Function: Strengthened local-only; added semantic graph hooks for critiques
-- Accessibility: Improved ARIA live regions for agent seats, better keyboard focus traps
+- Features: Enhanced confidence scoring for agent debates, better trial isolation
+- UI: Improved multi-panel docking and critique highlights
+- Function: Stronger local-only guarantees, semantic patch notes
+- Accessibility: Refined keyboard navigation for seats
 
-Previous version: 1.0.2
-New version: 1.0.3
+Previous: 1.0.3
+New: 1.1.0
