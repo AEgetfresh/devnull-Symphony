@@ -1,17 +1,16 @@
-# Release Update: devnull-Symphony v1.0.3
+# Release Update: devnull-Symphony v1.1.0
 
-**Date:** 2026-12-05
+**Date:** 2026-12-06
 
 ## Overview
-Updated with latest agentic IDE and multi-agent review patterns from Crit, Paradev, Qt skills, and Collide.
+Further refinements for multi-seat AI debate IDE based on agentic patterns.
 
 ## Changes
-- Confidence scoring for debate aggregation
-- Improved line-level critique UI and accessibility
-- Semantic isolation for trial patches
-- Local-only and performance refinements
+- Enhanced confidence and isolation for debates
+- Improved docking and critique UI
+- Accessibility and local guarantees strengthened
 
 ## Log
 See IMPROVEMENTS_LOG.md for details.
 
-Test code writing, swarm proposals, and accept/discard flows.
+Test writing, proposals, and review flows.
