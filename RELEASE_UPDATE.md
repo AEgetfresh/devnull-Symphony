@@ -1,16 +1,16 @@
-# Release Update: devnull-Symphony v1.2.0
+# Release Update: devnull-Symphony v1.3.0
 
-**Date:** 2026-12-07
+**Date:** 2026-12-08
 
 ## Overview
-Further refinements for multi-seat AI debate IDE based on 2026 agentic patterns and local-first protocols.
+Refinements for multi-seat AI debate IDE drawing from 2026 agentic and dashboard patterns.
 
 ## Changes
-- Enhanced confidence, isolation, and approval gates for debates
-- Improved docking, critique UI, and agent status
-- Accessibility, local guarantees, and verification strengthened
+- Stronger isolation, confidence, and status queues
+- Collapsible docking, progressive critiques, command actions
+- Local verification and accessibility enhanced
 
 ## Log
 See IMPROVEMENTS_LOG.md for details.
 
-Test writing, proposals, and review flows.
+Test writing, proposals, trials, and review seats.
