@@ -1,17 +1,17 @@
-# Improvements Log - devnull-Symphony v1.2.0
+# Improvements Log - devnull-Symphony v1.3.0
 
-Date: 2026-12-07
+Date: 2026-12-08
 
 ## Research Sources
-- Agentic IDE patterns: worktree isolation, parallel reviews, confidence scoring, agent workspace protocol (local-first shared state, task queues)
-- UI for multi-seat debates: better docking, line-level highlights, approval gates, undo
-- Local C++ tools: security audits, semantic diffs, verification before completion
+- Agentic IDE and multi-seat patterns 2026: worktree isolation, confidence scoring, agent protocols, local-first
+- Dashboard/UI trends: collapsible docking, Cmd+K style commands for actions, progressive critique views
+- Local tools: semantic diffs, verification, security
 
 ## Implemented
-- Features: Enhanced confidence scoring for agent debates, better trial isolation with worktree-style separation, approval gates
-- UI: Improved multi-panel docking, critique highlights, status per agent (working/done/needs input)
-- Function: Stronger local-only guarantees, semantic patch notes, verification summaries
-- Accessibility: Refined keyboard navigation for seats, live status announcements
+- Features: Stronger worktree isolation for trials, confidence scoring refinements, agent status queues
+- UI: Better multi-panel docking with collapsible seats, critique progressive disclosure, command actions
+- Function: Semantic patch improvements, local verification summaries, no-network guarantees
+- Accessibility: Enhanced seat navigation and live status
 
-Previous: 1.1.0
-New: 1.2.0
+Previous: 1.2.0
+New: 1.3.0
