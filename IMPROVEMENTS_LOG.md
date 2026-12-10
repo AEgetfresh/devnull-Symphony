@@ -1,15 +1,15 @@
-# Improvements Log - devnull-Symphony v0.2.0
+# Improvements Log - devnull-Symphony v0.3.0
 
-Date: 2026-12-09
+Date: 2026-12-10
 
 ## Research Sources
-- Multi-agent coding tools 2026 (ai.dosa.dev, DEV Community, TheTechBasket): git worktrees per agent, coordinator patterns, isolation, review steps before merge, parallel agents with shared boards.
-- ADE explainers 2026: worktree isolation, task dependencies, local-first coordination.
+- Agentic IDE / ADE 2026 (ai.dosa.dev, DEV Community, AgentsRoom): per-agent worktrees, task boards, approval before merge, multi-provider local coordination.
+- Parallel agents best practices: isolation, review gates, shared context.
 
 ## Implemented
-- Features: Explicit worktree-per-seat isolation notes, coordinator review gate before accept, simple shared debate board.
-- UI: Clearer seat status (working/blocked/done), keyboard-first accept/trial/discard.
-- Function: Crash-safe local claim/release for patches, no-network guarantee preserved.
+- Features: Stronger worktree isolation messaging, explicit coordinator approval step.
+- UI: Improved seat status indicators (working/blocked/review), clearer accept/trial/discard keyboard hints.
+- Function: Local-first patch claim refined for multi-seat debates.
 
-Previous: baseline
-New: 0.2.0
+Previous: 0.2.0
+New: 0.3.0

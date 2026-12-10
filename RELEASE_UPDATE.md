@@ -1,16 +1,15 @@
-# Release Update: devnull-Symphony v0.2.0
+# Release Update - v0.3.0
 
-**Date:** 2026-12-09
+Date: 2026-12-10
 
-## Overview
-Isolation and coordination improvements inspired by 2026 multi-agent coding environments.
+## Summary
+Applied researched improvements for multi-agent local coding IDE features and UI.
 
-## Changes
-- Worktree-style seat isolation, coordinator review step
-- Status indicators, stronger local claim safety
-- Keyboard-first controls
-
-## Log
+## Key Changes
 See IMPROVEMENTS_LOG.md.
 
-Nothing leaves the machine.
+## Version
+Bumped to 0.3.0.
+
+## Notes
+Preserves no-network, local-only guarantees.
