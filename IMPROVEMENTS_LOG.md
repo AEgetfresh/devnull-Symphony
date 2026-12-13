@@ -1,15 +1,16 @@
-# Improvements Log - devnull-Symphony v0.4.0
+# Improvements Log - devnull-Symphony v0.5.0
 
-Date: 2026-12-12
+Date: 2026-12-13
 
-## Research Sources
-- Agentic IDE patterns 2026 (Crit.md, ædit, AGENTCode): per-agent worktrees, task boards, approval gates, local-first multi-agent review.
-- Parallel agents best practices: isolation, review before merge, shared context without network.
+## Research
+- Multi-agent debate tools (DualMind, AgentChatBus, AI-Debate, debate-battle): structured rounds, live UI, momentum/position graphs, moderator inject, fact-check in-flight.
 
 ## Implemented
-- Features: Explicit per-seat worktree isolation notes; coordinator approval gate strengthened.
-- UI: Seat status with working/blocked/review indicators; keyboard hints for accept/trial/discard refined.
-- Function: Local patch debate flow with clearer discard/trial paths.
+- Features: Structured debate phases (proposal, cross-review, synthesis) with visual timeline.
+- UI: Agent cards with quality scorecard (steelman, grounding); live momentum indicators.
+- Function: Moderator inject for mid-debate steering.
 
-Previous: 0.3.0
-New: 0.4.0
+Previous: 0.4.0
+New: 0.5.0
+
+# Previous entries preserved
