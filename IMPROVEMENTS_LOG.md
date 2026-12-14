@@ -1,16 +1,19 @@
-# Improvements Log - devnull-Symphony v0.5.0
+# Improvements Log - devnull-Symphony v0.6.0
 
-Date: 2026-12-13
+Date: 2026-12-14
 
 ## Research
-- Multi-agent debate tools (DualMind, AgentChatBus, AI-Debate, debate-battle): structured rounds, live UI, momentum/position graphs, moderator inject, fact-check in-flight.
+- VS Code modern UI 2026: layout density options, tighter color hierarchy, compact activity bar.
+- Long-distance NES and agentic features: compact suggestion widgets, better trust UX.
+- Accessibility and performance: reduced motion, faster rendering considerations.
 
 ## Implemented
-- Features: Structured debate phases (proposal, cross-review, synthesis) with visual timeline.
-- UI: Agent cards with quality scorecard (steelman, grounding); live momentum indicators.
-- Function: Moderator inject for mid-debate steering.
+- UI: Added layout density toggle (compact/comfortable) for editor and panels.
+- Function: Enhanced command palette and keyboard shortcuts for faster navigation.
+- Features: Improved AI suggestion preview with compact widgets and better contrast.
+- Accessibility: ARIA labels, focus rings, prefers-reduced-motion support.
 
-Previous: 0.4.0
-New: 0.5.0
+Previous: 0.5.0
+New: 0.6.0
 
 # Previous entries preserved
