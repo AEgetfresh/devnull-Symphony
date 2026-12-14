@@ -1,12 +1,18 @@
-# Release Update - v0.5.0
+# Release Update - v0.6.0
 
-Date: 2026-12-13
+Date: 2026-12-14
 
 ## Summary
-Added multi-agent debate structure, live visual indicators, and moderator controls based on 2026 local IDE debate tools.
+Researched VS Code 2026 UI modernizations and agentic features. Implemented layout density, better contrast, compact suggestion UX, enhanced shortcuts, and accessibility improvements.
+
+## Key Changes
+- Layout density toggle.
+- Improved AI preview widgets.
+- Accessibility and performance refinements.
+- See IMPROVEMENTS_LOG.md.
 
 ## Version
-Bumped to 0.5.0.
+Bumped to 0.6.0.
 
 ## Notes
-Remains fully local; no network or live models.
+Fully local operation preserved.
