@@ -1,18 +1,18 @@
-# Release Update - v0.6.0
+# Release Update - v0.7.0
 
-Date: 2026-12-14
+Date: 2026-12-15
 
 ## Summary
-Researched VS Code 2026 UI modernizations and agentic features. Implemented layout density, better contrast, compact suggestion UX, enhanced shortcuts, and accessibility improvements.
+IDE-focused UI improvements for density, AI suggestion widgets, and accessibility drawn from modern local coding tool practices.
 
 ## Key Changes
-- Layout density toggle.
-- Improved AI preview widgets.
-- Accessibility and performance refinements.
+- Density controls and hierarchy.
+- Compact suggestion and debate widgets.
+- Keyboard and trust UX upgrades.
 - See IMPROVEMENTS_LOG.md.
 
 ## Version
-Bumped to 0.6.0.
+Bumped to 0.7.0.
 
 ## Notes
-Fully local operation preserved.
+Local-only, no network calls.

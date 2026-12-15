@@ -1,19 +1,18 @@
-# Improvements Log - devnull-Symphony v0.6.0
+# Improvements Log - devnull-Symphony v0.7.0
 
-Date: 2026-12-14
+Date: 2026-12-15
 
 ## Research
-- VS Code modern UI 2026: layout density options, tighter color hierarchy, compact activity bar.
-- Long-distance NES and agentic features: compact suggestion widgets, better trust UX.
-- Accessibility and performance: reduced motion, faster rendering considerations.
+- Local AI code review and IDE UX 2026: compact widgets, density options, trust indicators, keyboard-first.
+- VS Code patterns: activity bar, command palette enhancements.
 
 ## Implemented
-- UI: Added layout density toggle (compact/comfortable) for editor and panels.
-- Function: Enhanced command palette and keyboard shortcuts for faster navigation.
-- Features: Improved AI suggestion preview with compact widgets and better contrast.
-- Accessibility: ARIA labels, focus rings, prefers-reduced-motion support.
+- UI: Layout density toggle, refined color hierarchy, compact AI suggestion previews.
+- Features: Better trust UX for multi-seat debates with clear accept/trial/discard states.
+- Function: Enhanced command palette, keyboard navigation, faster panel switching.
+- Accessibility: Focus rings, ARIA, reduced motion support.
 
-Previous: 0.5.0
-New: 0.6.0
+Previous: 0.6.0
+New: 0.7.0
 
 # Previous entries preserved
