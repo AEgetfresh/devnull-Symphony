@@ -1,18 +1,17 @@
-# Improvements Log - devnull-Symphony v0.7.0
+# Improvements Log - devnull-Symphony v0.8.0
 
-Date: 2026-12-15
+Date: 2026-12-16
 
 ## Research
-- Local AI code review and IDE UX 2026: compact widgets, density options, trust indicators, keyboard-first.
-- VS Code patterns: activity bar, command palette enhancements.
+Local AI IDE and multi-agent debate tools: reviewable diffs, history, local models, trust UX.
 
 ## Implemented
-- UI: Layout density toggle, refined color hierarchy, compact AI suggestion previews.
-- Features: Better trust UX for multi-seat debates with clear accept/trial/discard states.
-- Function: Enhanced command palette, keyboard navigation, faster panel switching.
-- Accessibility: Focus rings, ARIA, reduced motion support.
+- UI: Refined patch review interface with clearer accept/trial/discard.
+- Features: Improved multi-seat debate flows and critique handling.
+- Function: Enhanced local swarm proposals without network calls.
+- Accessibility: Better keyboard navigation for IDE panels.
 
-Previous: 0.6.0
-New: 0.7.0
+Previous: 0.7.0
+New: 0.8.0
 
 # Previous entries preserved
