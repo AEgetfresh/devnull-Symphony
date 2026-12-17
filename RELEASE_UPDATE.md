@@ -1,17 +1,18 @@
-# Release Update - v0.8.0
+# Release Update - v0.9.0
 
-Date: 2026-12-16
+Date: 2026-12-17
 
 ## Summary
-Enhancements to local multi-seat AI debate and patch review based on similar IDE tools.
+Researched multi-agent IDE improvements for local AI debates. Enhanced isolation, review UX, and observability patterns.
 
 ## Key Changes
-- Better debate and diff UI.
-- Local-only focus reinforced.
+- Better agent isolation and debate visualization.
+- Visual patch review refinements.
+- Offline readiness notes.
 - See IMPROVEMENTS_LOG.md.
 
 ## Version
-Bumped to 0.8.0.
+Bumped to 0.9.0.
 
 ## Notes
-No network calls.
+Focus on local, privacy-first multi-agent coding debates.
