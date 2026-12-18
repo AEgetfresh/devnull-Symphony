@@ -1,6 +1,6 @@
-# Release Update - v0.9.0
+# Release Update - v0.10.0
 
-Date: 2026-12-17
+Date: 2026-12-18
 
 ## Summary
 Researched multi-agent IDE improvements for local AI debates. Enhanced isolation, review UX, and observability patterns.
@@ -12,7 +12,7 @@ Researched multi-agent IDE improvements for local AI debates. Enhanced isolation
 - See IMPROVEMENTS_LOG.md.
 
 ## Version
-Bumped to 0.9.0.
+Bumped to 0.10.0.
 
 ## Notes
 Focus on local, privacy-first multi-agent coding debates.
