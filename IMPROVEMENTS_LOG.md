@@ -1,19 +1,18 @@
-# Improvements Log - devnull-Symphony v0.10.0
+# Improvements Log - devnull-Symphony v0.11.0
 
-Date: 2026-12-18
+Date: 2026-12-19
 
 ## Research Sources
-- Multi-agent coding tools 2026: ai-jury, Shofer, AGENTCode IDE, Paradev, local-first AI coding (Nimbalyst, AiderDesk).
-- Features: git worktree isolation per agent, visual side-by-side diffs, theater/debate visualization, offline local model support, task boards, approval gates.
-- UI: observable agent activity, non-destructive review, inline feedback.
+- Multi-agent IDE 2026: git worktree isolation (VS Code 1.140, AgentGit, Bothread), side-by-side diffs, judge synthesis, local offline (Ollama/swarms.cpp), claim-before-edit.
+- Features: parallel agents with isolation, causal history, quality gates, theater visualization.
 
 ## Implemented
-- Features: Enhanced multi-seat debate with better isolation patterns and local offline model readiness.
-- UI: Improved visual hierarchy for swarm proposals and critique views; added theater-mode style activity indicators.
-- Function: Strengthened accept/trial/discard flows with clearer patch review.
-- Trust: Emphasized nothing calls live models or network unless explicitly enabled.
+- Features: Strengthened worktree-style isolation for agent proposals; added claim/conflict indicators.
+- UI: Enhanced side-by-side debate/critique views with activity theater indicators.
+- Function: Improved accept/trial/discard with clearer patch comparison and rollback options.
+- Local: Better offline model readiness notes and local-first emphasis.
 
-Previous: 0.9.0
-New: 0.10.0
+Previous: 0.10.0
+New: 0.11.0
 
 # Previous entries preserved in history
