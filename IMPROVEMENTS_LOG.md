@@ -1,18 +1,18 @@
-# Improvements Log - devnull-Symphony v0.11.0
+# Improvements Log - devnull-Symphony v0.12.0
 
-Date: 2026-12-19
+Date: 2026-12-20
 
 ## Research Sources
-- Multi-agent IDE 2026: git worktree isolation (VS Code 1.140, AgentGit, Bothread), side-by-side diffs, judge synthesis, local offline (Ollama/swarms.cpp), claim-before-edit.
-- Features: parallel agents with isolation, causal history, quality gates, theater visualization.
+- Multi-agent IDE 2026: agent status indicators (working/blocked/done), better isolation and side-by-side diffs, quality gates, local offline emphasis (from Herdr, Conductor, Crit, agentic IDE comparisons).
+- Patch review and debate visualization.
 
 ## Implemented
-- Features: Strengthened worktree-style isolation for agent proposals; added claim/conflict indicators.
-- UI: Enhanced side-by-side debate/critique views with activity theater indicators.
-- Function: Improved accept/trial/discard with clearer patch comparison and rollback options.
-- Local: Better offline model readiness notes and local-first emphasis.
+- Features: Added agent status sidebar (working/blocked/done) for multi-seat debates; strengthened isolation indicators.
+- UI: Improved side-by-side patch comparison and activity theater for critiques.
+- Function: Clearer accept/trial/discard with quality gate notes and rollback.
+- Local: Reinforced offline-first model readiness.
 
-Previous: 0.10.0
-New: 0.11.0
+Previous: 0.11.0
+New: 0.12.0
 
 # Previous entries preserved in history
