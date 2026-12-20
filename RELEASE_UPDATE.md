@@ -1,18 +1,18 @@
-# Release Update - v0.11.0
+# Release Update - v0.12.0
 
-Date: 2026-12-19
+Date: 2026-12-20
 
 ## Summary
-Researched multi-agent coding IDE patterns. Enhanced isolation, visual debate, and review flows for local C++ agent debates.
+Researched multi-agent IDE status and review patterns. Enhanced agent tracking, isolation, and patch debate UI for local C++ workflows.
 
 ## Key Changes
-- Better agent isolation patterns.
-- Improved patch review and activity visualization.
-- Local/offline focus reinforced.
+- Agent status indicators (working/blocked/done).
+- Stronger isolation and side-by-side comparison.
+- Clearer quality gates and rollback.
 - See IMPROVEMENTS_LOG.md.
 
 ## Version
-Bumped to 0.11.0.
+Bumped to 0.12.0.
 
 ## Notes
-Privacy-first, no live models/network by default.
+Local-first, offline emphasis preserved.
