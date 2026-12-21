@@ -1,18 +1,17 @@
-# Improvements Log - devnull-Symphony v0.12.0
+# Improvements Log - devnull-Symphony v0.13.0
 
-Date: 2026-12-20
+Date: 2026-12-21
 
 ## Research Sources
-- Multi-agent IDE 2026: agent status indicators (working/blocked/done), better isolation and side-by-side diffs, quality gates, local offline emphasis (from Herdr, Conductor, Crit, agentic IDE comparisons).
-- Patch review and debate visualization.
+- Multi-agent IDE 2026 (Shofer, Devin Desktop, Cursor local): parallel agents with live diagrams, worktree isolation, approval before writes, local inference.
+- Prior: status indicators, side-by-side diffs.
 
 ## Implemented
-- Features: Added agent status sidebar (working/blocked/done) for multi-seat debates; strengthened isolation indicators.
-- UI: Improved side-by-side patch comparison and activity theater for critiques.
-- Function: Clearer accept/trial/discard with quality gate notes and rollback.
-- Local: Reinforced offline-first model readiness.
+- Features: Enhanced multi-seat debate with clearer swarm critique summaries; stronger accept/trial/discard with rationale.
+- UI: Agent status sidebar refinements; better patch review with quality notes.
+- Function: Reinforced local-only, offline-first; isolation indicators.
 
-Previous: 0.11.0
-New: 0.12.0
+Previous: 0.12.0
+New: 0.13.0
 
 # Previous entries preserved in history
