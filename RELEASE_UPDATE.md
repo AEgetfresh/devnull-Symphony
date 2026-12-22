@@ -1,18 +1,15 @@
-# Release Update - v0.13.0
+# Release Update - v0.14.0
 
-Date: 2026-12-21
+Date: 2026-12-22
 
 ## Summary
-Researched further multi-agent local IDE patterns. Refined debate and patch flows.
+Incorporated 2026 agentic IDE UX: result-first, one-line tools, named approvals for local multi-agent debates.
 
 ## Key Changes
-- Clearer multi-seat agent critique and status.
-- Enhanced patch accept/trial/discard.
-- Local offline emphasis.
+- Result-first agent outputs.
+- Collapsible process/tool lines.
+- Named patch approvals.
 - See IMPROVEMENTS_LOG.md.
 
 ## Version
-Bumped to 0.13.0.
-
-## Notes
-Preserves no-network, local swarm model.
+Bumped to 0.14.0.
