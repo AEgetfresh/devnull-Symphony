@@ -1,15 +1,15 @@
-# Release Update - v0.14.0
+# Release Update - v0.15.0
 
-Date: 2026-12-22
+Date: 2026-12-23
 
 ## Summary
-Incorporated 2026 agentic IDE UX: result-first, one-line tools, named approvals for local multi-agent debates.
+Applied latest 2026 agentic UI patterns to improve multi-seat AI debate and patch review workflows.
 
 ## Key Changes
-- Result-first agent outputs.
-- Collapsible process/tool lines.
-- Named patch approvals.
+- Result-first proposals with collapsible critiques and time scales.
+- One-line actions and named approvals with rationale.
+- Enhanced status indicators and audits.
 - See IMPROVEMENTS_LOG.md.
 
 ## Version
-Bumped to 0.14.0.
+Bumped to 0.15.0.
