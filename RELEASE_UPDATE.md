@@ -1,15 +1,18 @@
-# Release Update - v0.15.0
+# Release Update - v0.16.0
 
-Date: 2026-12-23
+Date: 2026-12-24
 
 ## Summary
-Applied latest 2026 agentic UI patterns to improve multi-seat AI debate and patch review workflows.
+Incorporated modern IDE UI and AI agent interaction research for better multi-seat debate experience.
 
 ## Key Changes
-- Result-first proposals with collapsible critiques and time scales.
-- One-line actions and named approvals with rationale.
-- Enhanced status indicators and audits.
-- See IMPROVEMENTS_LOG.md.
+- Improved focus and accessibility for debate panels.
+- Enhanced proposal/critique visualization with clearer accept/trial/discard flows.
+- Better progress indicators for AI swarm activity.
+- See IMPROVEMENTS_LOG.md for full details.
 
 ## Version
-Bumped to 0.15.0.
+Bumped to 0.16.0.
+
+## Notes
+Local C++ IDE for AI debates; nothing calls live models.
