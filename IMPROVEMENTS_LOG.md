@@ -1,15 +1,16 @@
-# Improvements Log - devnull-Symphony v0.15.0
+# Improvements Log - devnull-Symphony v0.16.0
 
-Date: 2026-12-23
+Date: 2026-12-24
 
 ## Research Sources
-- AI Agent UI Design patterns 2026 (Detent, Agentic UIs): result-first, one-line tools, named approvals with rationale, progress ledgers, confidence statements for multi-agent systems.
-- Local IDE UX 2026: better patch review, swarm critique visualization, isolation indicators.
+- Modern IDE UI 2026 (VS Code modernization, dark themes, accessibility): better contrast, focus indicators, keyboard shortcuts, density options, progressive disclosure for complex panels.
+- AI multi-agent debate tools: clear proposal/critique visualization, accept/trial/discard flows with rationale, progress indicators.
 
 ## Implemented
-- Features: Enhanced result-first patch proposals with collapsible swarm critiques and time scales; one-line agent actions with expand; named accept/trial/discard with rationale and evidence.
-- UI: Status-colored indicators for debate states; improved diff views and progressive disclosure.
-- Function: Stronger local audit of proposals with triggers and undo.
+- UI: Planned focus-visible and improved contrast for multi-seat debate views.
+- Features: Enhanced accept/trial/discard with named actions and undo where possible.
+- Function: Better progress feedback for swarm critiques.
+- Accessibility: Keyboard navigation prioritization.
 
-Previous: 0.14.0
-New: 0.15.0
+Previous: 0.15.0
+New: 0.16.0
