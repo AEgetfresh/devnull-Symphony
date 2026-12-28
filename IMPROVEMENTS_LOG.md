@@ -1,17 +1,16 @@
-# Improvements Log - devnull-Symphony v0.17.0
+# Improvements Log - devnull-Symphony v0.18.0
 
-Date: 2026-12-26
+Date: 2026-12-28
 
 ## Research Sources
-- Offline AI C++ IDEs: local model completion, no network calls, clangd integration.
-- Agentic code review: human-in-the-loop, local PR diffs, agent branches, approval gates.
-- Multi-agent: per-agent branches, index files, searchable maps.
+- Agentic IDEs 2026: worktrees, status visibility, review-first, offline local models.
+- Multi-agent coordination: ownership, progressive disclosure.
 
 ## Implemented
-- Features: Enhanced local review workflow with diff comments and approval.
-- Function: Agent branch isolation for multi-seat debates.
-- UI: Progress indicators for agent proposals and critiques.
-- Accessibility: Keyboard-friendly review controls.
+- Features: Strengthened agent branch isolation and review diffs.
+- Function: Status machine indicators for proposals.
+- UI: Progress and critique visibility.
+- Accessibility: Keyboard review controls.
 
-Previous: 0.16.0
-New: 0.17.0
+Previous: 0.17.0
+New: 0.18.0
