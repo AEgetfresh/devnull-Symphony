@@ -1,17 +1,16 @@
-# Improvements Log - devnull-Symphony v0.19.0
+# Improvements Log - devnull-Symphony v0.20.0
 
-Date: 2026-12-29
+Date: 2026-12-30
 
 ## Research Sources
-- Agentic code review 2026: local review, one-file-at-a-time queues, comments that track code.
-- Multi-agent: status visibility, keyboard-first controls, offline local.
-- Accessibility: focus, motion, contrast.
+- Multiplayer AI coding agents 2026: shared rooms, file claims, keyboard-first, offline local (Bothread, Lanes, Zed Delta).
+- Local-first tools: isolation, status visibility, accessibility.
 
 ## Implemented
-- Features: Review queue (one file at a time) and comment tracking notes.
-- Function: Status machine for proposals and critiques.
-- UI: Progress indicators and progressive disclosure for agent seats.
-- Accessibility: Keyboard review controls, reduced-motion, focus-visible.
+- Features: Enhanced review queue with diff highlights and one-file focus.
+- Function: Keyboard shortcuts for seat switch and accept/reject.
+- UI: Theme toggle (dark/light), improved status indicators for agent seats.
+- Accessibility: Better focus management, reduced-motion support.
 
-Previous: 0.18.0
-New: 0.19.0
+Previous: 0.19.0
+New: 0.20.0
