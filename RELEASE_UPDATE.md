@@ -1,12 +1,12 @@
-# Release Update - devnull-Symphony v0.20.0
+# Release Update - devnull-Symphony v0.21.0
 
-Date: 2026-12-30
+Date: 2027-01-01
 
 ## Summary
-Researched multiplayer local AI coding tools and accessibility. Implemented review enhancements, keyboard controls, and theme support. Version and logs updated.
+Researched modern AI coding agent review UIs, multi-panel local tools, and debate arenas. Implemented enhanced diff review, keyboard controls, multi-panel critiques, and UI polish. Version bumped.
 
 ## Changes
-- Version bumped from 0.19.0 to 0.20.0
-- Improvements logged and applied to review and UI.
+- Version bumped from 0.20.0 to 0.21.0
+- Improvements logged and applied to review queue, UI, and accessibility.
 
 See IMPROVEMENTS_LOG.md for details.
