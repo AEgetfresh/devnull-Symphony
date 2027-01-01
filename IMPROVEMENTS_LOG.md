@@ -1,16 +1,18 @@
-# Improvements Log - devnull-Symphony v0.20.0
+# Improvements Log - devnull-Symphony v0.21.0
 
-Date: 2026-12-30
+Date: 2027-01-01
 
 ## Research Sources
-- Multiplayer AI coding agents 2026: shared rooms, file claims, keyboard-first, offline local (Bothread, Lanes, Zed Delta).
-- Local-first tools: isolation, status visibility, accessibility.
+- Diff review UI with hunk accept/reject, keyboard (A/R/S), streaming lines (shadcn/detent).
+- Keyboard-first local review queues, one-file focus, comments that follow code.
+- Multi-panel AI comparison, local-first components, side-by-side debates.
+- Agent discussion arenas with perspectives and moderators.
 
 ## Implemented
-- Features: Enhanced review queue with diff highlights and one-file focus.
-- Function: Keyboard shortcuts for seat switch and accept/reject.
-- UI: Theme toggle (dark/light), improved status indicators for agent seats.
-- Accessibility: Better focus management, reduced-motion support.
+- Features: Advanced diff hunk review with accept/reject and keyboard shortcuts.
+- Function: One-file review queue, improved agent seat switching.
+- UI: Multi-panel layout for simultaneous AI critiques, dark/light theme, status indicators.
+- Accessibility: Focus management, reduced-motion, keyboard navigation.
 
-Previous: 0.19.0
-New: 0.20.0
+Previous: 0.20.0
+New: 0.21.0
